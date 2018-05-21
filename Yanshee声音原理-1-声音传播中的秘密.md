@@ -51,9 +51,10 @@ YanShee机器人一台
 而无损压缩主要是利用信息冗余进行数据压缩。无损压缩是一个可逆的过程。无损压缩比较适合在需要反复存档、读取的工作上。
 下面是同一文件的有损压缩和无损压缩的频谱图。
 
-![无损压缩频谱图](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project3/%E6%97%A0%E6%8D%9F%E5%8E%8B%E7%BC%A9%E9%A2%91%E8%B0%B1%E5%9B%BE.jpg)
+![无损压缩频谱图](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project3/%E6%97%A0%E6%8D%9F%E5%8E%8B%E7%BC%A9%E9%A2%91%E8%B0%B1%E5%9B%BE.png)
 
-![有损压缩频谱图](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project3/%E6%9C%89%E6%8D%9F%E5%8E%8B%E7%BC%A9%E9%A2%91%E8%B0%B1%E5%9B%BE.jpg)
+
+![有损压缩频谱图](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project3/%E6%9C%89%E6%8D%9F%E5%8E%8B%E7%BC%A9%E9%A2%91%E8%B0%B1%E5%9B%BE.png)
 
 可以看到有损压缩的频谱比无损压缩的频谱少了一些。
 
@@ -68,7 +69,7 @@ WAV，PCM，ALS，ALAC，TAK，FLAC，APE，WavPack(WV)
 
 # 音频编解码的基本原理
 
-![音频压缩原理](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project3/%E9%9F%B3%E9%A2%91%E5%8E%8B%E7%BC%A9%E5%8E%9F%E7%90%86.jpg)
+![音频压缩原理](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project3/%E9%9F%B3%E9%A2%91%E5%8E%8B%E7%BC%A9%E5%8E%9F%E7%90%86.png)
 
 # 编码
 
@@ -94,7 +95,7 @@ https://en.wikipedia.org/wiki/Huffman_coding
 
 一个频率的声音能量小于某个阈值之后，人耳就会听不到，这个阈值称为最小可闻阈。当有另外能量较大的声音出现的时候，该声音频率附近的阈值会提高很多，即所谓的掩蔽效应。如图所示：
 
-![频谱掩蔽效应](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project3/%E9%A2%91%E8%B0%B1%E6%8E%A9%E8%94%BD%E6%95%88%E5%BA%94.jpg)
+![频谱掩蔽效应](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project3/%E9%A2%91%E8%B0%B1%E6%8E%A9%E8%94%BD%E6%95%88%E5%BA%94.png)
 
 由图中我们可以看出人耳对2KHz～5KHz的声音最敏感，而对频率太低或太高的声音信号都很迟钝，当有一个频率为0.2KHz、强度为60dB的声音出现时，其附近的阈值提高了很多。由图中我们可以看出在0.1KHz以下、1KHz以上的部分,由于离0.2KHz强信号较远，不受0.2KHz强信号影响,阈值不受影响；而在0.1KHz～1KHz范围，由于0.2KHz强音的出现,阈值有较大的提升，人耳在此范围所能感觉到的最小声音强度大幅提升。如果0.1KHz～1KHz范围内的声音信号的强度在被提升的阈值曲线之下，由于它被0.2KHz强音信号所掩蔽，那么此时我们人耳只能听到0.2KHz的强音信号而根本听不见其它弱信号，这些与0.2KHz强音信号同时存在的弱音信号就可视为冗余信号而不必传送。
 
@@ -102,7 +103,7 @@ https://en.wikipedia.org/wiki/Huffman_coding
 
 当强音信号和弱音信号同时出现时，还存在时域掩蔽效应。即两者发生时间很接近的时候，也会发生掩蔽效应。时域掩蔽过程曲线如图所示，分为前掩蔽、同时掩蔽和后掩蔽三部分。
 
-![时域掩蔽效应](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project3/%E6%97%B6%E5%9F%9F%E6%8E%A9%E8%94%BD%E6%95%88%E5%BA%94.jpg)
+![时域掩蔽效应](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project3/%E6%97%B6%E5%9F%9F%E6%8E%A9%E8%94%BD%E6%95%88%E5%BA%94.png)
 
 由图我们可以看出，时域掩蔽效应可以分成三种：前掩蔽，同时掩蔽，后掩蔽。前掩蔽是指人耳在听到强信号之前的短暂时间内，已经存在的弱信号会被掩蔽而听不到。同时掩蔽是指当强信号与弱信号同时存在时，弱信号会被强信号所掩蔽而听不到。后掩蔽是指当强信号消失后，需经过较长的一段时间才能重新听见弱信号，称为后掩蔽。这些被掩蔽的弱信号即可视为冗余信号。
 
