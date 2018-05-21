@@ -9,3 +9,5 @@ Welcome to the YanShee-Curriculum wiki!
 [Yanshee传感器 5 懂色彩的颜色传感器](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BC%A0%E6%84%9F%E5%99%A8-5-%E6%87%82%E8%89%B2%E5%BD%A9%E7%9A%84%E9%A2%9C%E8%89%B2%E4%BC%A0%E6%84%9F%E5%99%A8)
 
 [Yanshee传感器 6 知冷暖的温湿度传感器](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BC%A0%E6%84%9F%E5%99%A8-6-%E7%9F%A5%E5%86%B7%E6%9A%96%E7%9A%84%E6%B8%A9%E6%B9%BF%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8)
+
+[Yanshee 传感器 7 让机器人摔倒后自动爬起](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BC%A0%E6%84%9F%E5%99%A8-7-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%91%94%E5%80%92%E5%90%8E%E8%87%AA%E5%8A%A8%E7%88%AC%E8%B5%B7)
