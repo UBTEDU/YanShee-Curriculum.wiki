@@ -19,3 +19,5 @@ Welcome to the YanShee-Curriculum wiki!
 [Yanshee 人工智能 3 让机器人成为会说话的好朋友](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-3-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%88%90%E4%B8%BA%E4%BC%9A%E8%AF%B4%E8%AF%9D%E7%9A%84%E5%A5%BD%E6%9C%8B%E5%8F%8B)
 
 [Yanshee 人工智能 4 图像及视频记录中的奥妙](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-4-%E5%9B%BE%E5%83%8F%E5%8F%8A%E8%A7%86%E9%A2%91%E8%AE%B0%E5%BD%95%E4%B8%AD%E7%9A%84%E5%A5%A5%E5%A6%99)
+
+[Yanshee 人工智能 5 让机器人捕捉你的脸](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-5-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8D%95%E6%8D%89%E4%BD%A0%E7%9A%84%E8%84%B8)
