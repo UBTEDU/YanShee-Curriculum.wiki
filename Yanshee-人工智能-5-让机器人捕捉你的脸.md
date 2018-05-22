@@ -98,3 +98,47 @@ Boosting算法涉及到两个重要的概念就是弱学习和强学习，所谓
 正如背景介绍说的那样，我们需要使用训练好的数据进行人脸检测。Opencv自带训练好的检测数据，如人眼，左右眼，人正脸，全身，上下半身等。点击下面的压缩文件并解压到你的树莓派文件系统中。
 
 下载地址： https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project16/haarcascades.zip
+
+解压后，你会看到(例)
+
+![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project16/haarcascades.png)
+
+### 训练自己的检测分类器
+如果你觉得opencv自带的检测数据不够好，Opencv也提供了检测分类器训练程序。你可以通过它的训练程序去训练自己的检测分类器。因为树莓派Arm架构算力不足，我们需要在桌面或移动笔记本端进行模型训练。 以下步骤将以windows为例讲解如何进行数据训练。如果你使用的是Linux系统，请自行上网查阅资料进行训练。
+
+下载并安装Windows版Opencv-3.4.1
+
+下载地址: https://sourceforge.net/projects/opencvlibrary/
+
+正样本制作
+
+将正样本照片放入一个空文件夹，在此文件夹命令行输入
+
+```
+E:\project\face_head_train_images\train_pos>dir *.jpg */b>pos_route.txt
+```
+用写字板打开刚刚生成的文本文件(pos_route.txt), 替换文件内容并保存
+
+![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project16/replace.png)
+
+其中 jpg 后面的参数对应为(本照片, 左，右，宽，高), 本例子的宽与高为20
+
+负样本制作
+
+负样本制作同正样本制作，但是无需替换文本文件照片描述。
+
+训练
+
+新建一个文件夹放入opencv中的可执行文件与动态链接库，动态链接库与可执行文件在以下路径： D:\opencv_3.4.1\opencv\build\x64\vc15\bin 。因为没有涉及windowsc++编程，所以无需进行环境变量设置。我是将opencv安装在D盘opncv_3.4.1 目录下。以下图片显示了你需要复制的可执行文件与动态链接库。
+
+![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project16/exe_dell.png)
+
+将正样本与负样本文件夹中的所有文件放入此文件中。在命令行输入如下命令获得正样本.vec文件
+
+![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project16/training_example.png)
+
+在命令行输入如下命令开始训练
+
+```
+E:\project\face_head_train_images\train>opencv_traincascade.exe -data head_face.xml -vec pos.vec -bg neg_route.txt -numPos 3500 -numNeg 9000 -numStages 20 -w 20 -h 20 -minHitRage 0.99 -maxFalseAlarmRate 0.5 -mode ALL 
+```
