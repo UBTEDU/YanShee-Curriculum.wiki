@@ -38,6 +38,8 @@ Yanshee机器人一台、压力传感器一个
 
 Yanshee身上的压力传感器是薄膜压力传感器，本质上属于压阻式压力传感器，量程是：2kg~20kg。单点式压力，当传感器受到压力的时候会得到一组电阻值变化读数，通过下面的表格可以对应读出相应的压力值：
 
+![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project8/table.PNG)
+
 ## 原理图
 
 ![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project8/MCU.png)
