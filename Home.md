@@ -15,3 +15,5 @@ Welcome to the YanShee-Curriculum wiki!
 [Yanshee人工智能 1 人工智能的多彩世界](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-1-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%9A%84%E5%A4%9A%E5%BD%A9%E4%B8%96%E7%95%8C)
 
 [Yanshee 人工智能 2 让机器人能听懂你说的话](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-2-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%83%BD%E5%90%AC%E6%87%82%E4%BD%A0%E8%AF%B4%E7%9A%84%E8%AF%9D)
+
+[Yanshee 人工智能-3 让机器人成为会说话的好朋友](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-3-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%88%90%E4%B8%BA%E4%BC%9A%E8%AF%B4%E8%AF%9D%E7%9A%84%E5%A5%BD%E6%9C%8B%E5%8F%8B)
