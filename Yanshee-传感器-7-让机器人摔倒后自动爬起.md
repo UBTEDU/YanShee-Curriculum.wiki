@@ -171,7 +171,6 @@ while True:
 		if ret != 0:
 			print("Can not play TTS voice. Error code: %d" % ret)
 			exit(3)
-		print("Play TTS voice successfully!")
 		api.ubtStartRobotAction("getup_in_back", 1)
 	elif gyro_sensor.dEulerxValue > -20 and gyro_sensor.dEulerxValue < 20:
 		print 'Detected fall forward, I am going to get up'
@@ -184,6 +183,7 @@ while True:
 #---------------------------Disconnect--------------------------------------
 api.ubtRobotDisconnect("SDK","1","127.0.0.1")
 api.ubtRobotDeinitialize()
+
 ```
  将上面代码保存到fall_manager.py中,运行后，将机器人放到，看它是不是能自动爬起来呢？
 
