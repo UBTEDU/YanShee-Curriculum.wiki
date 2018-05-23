@@ -140,39 +140,41 @@ if __name__ == '__main__':
 ```
 #!/usr/bin/python
 # _*_ coding: utf-8 -*-
-from ctypes import *
-# query gyro
-class GYROSENSOR(Structure):
-    _fields_ = [
-        ("fValue", c_double * 12)
-    ]
 
-if __name__ == '__main__':
-    print'''*********************'''
-    ll = cdll.LoadLibrary
-    api = ll("/mnt/1xrobot/lib/librobot.so")
-    api.ubtRobotInitialize()
-    api.ubtRobotConnect("sdk", "v1.3.0.0", "127.0.0.1")
+import time
+import RobotApi as api
 
-    while True:
-        pValue = pointer(GYROSENSOR())
-        length = sizeof(GYROSENSOR)
-        ret = api.ubtReadSensorValue("gyro", pValue, length)
-        if ret == 0:
-            print"angle_x:", pValue[0].fValue[9]
-            print"angle_y:", pValue[0].fValue[10]
-            print"angle_z:", pValue[0].fValue[11]
+api.ubtRobotInitialize()
+#------------------------------Connect----------------------------------------
+ret = api.ubtRobotConnect("SDK", "1", "127.0.0.1")
+if (0 != ret):
+        print ("Can not connect to robot %s" % robotinfo.acName)
+        exit(1)
+#---------------------------Read Sensor Value-------------------------------
+gyro_size = 96
+gyro_sensor = api.UBTEDU_ROBOTGYRO_SENSOR_T()
+while True:
+        time.sleep(2)
+        ret = api.ubtReadSensorValue("gyro",gyro_sensor,gyro_size)
+        if ret != 0:
+            print("Can not read Sensor value. Error code: %d" % (ret))
+	    continue
         else:
-            print'Read gyro sensor error!'
+            print("Read dEulerxValue : %f" % (gyro_sensor.dEulerxValue))
+            print("Read dEuleryValue : %f" % (gyro_sensor.dEuleryValue))
+            print("Read dEulerzValue : %f" % (gyro_sensor.dEulerzValue))
+			
+	if gyro_sensor.dEulerxValue > 160 or gyro_sensor.dEulerxValue < -160:
+		print 'getup from fall back'
+		api.ubtStartRobotAction("getup_in_back", 1)
+	elif gyro_sensor.dEulerxValue > -20 and gyro_sensor.dEulerxValue < 20:
+		print 'geup from fall front'
+		api.ubtStartRobotAction("getup_in_front", 1)
 
-        if pValue[0].fValue[9] > 160 or pValue[0].fValue[9] < -160:
-            print'Detected fall backward, I am going to get up.'
-            api.ubtStartRobotAction("getup_in_back", 1)
-        elif pValue[0].fValue[9] > -20 and pValue[0].fValue[9] < 20:
-            print'Detected fall forward, I am going to get up.'
-            api.ubtStartRobotAction("getup_in_front", 1)
-    api.ubtRobotDisconnect("sdk", "v1.3.0.0", "127.0.0.1")
-    api.ubtRobotDeinitialize()
+#---------------------------Disconnect--------------------------------------
+api.ubtRobotDisconnect("SDK","1","127.0.0.1")
+api.ubtRobotDeinitialize()
+
 ```
  将上面代码保存到fall_manager.py中,运行后，将机器人放到，看它是不是能自动爬起来呢？
 
