@@ -4,6 +4,12 @@ Welcome to the YanShee-Curriculum wiki!
 
 [Yanshee运动-2 舵机回读与连续动作执行](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E8%BF%90%E5%8A%A8-2-%E8%88%B5%E6%9C%BA%E5%9B%9E%E8%AF%BB%E4%B8%8E%E8%BF%9E%E7%BB%AD%E5%8A%A8%E4%BD%9C%E6%89%A7%E8%A1%8C)
 
+[Yanshee传感器 1 充满魔力的红外线距离传感器](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BC%A0%E6%84%9F%E5%99%A8-1-%E5%85%85%E6%BB%A1%E9%AD%94%E5%8A%9B%E7%9A%84%E7%BA%A2%E5%A4%96%E7%BA%BF%E8%B7%9D%E7%A6%BB%E4%BC%A0%E6%84%9F%E5%99%A8)
+
+[Yanshee传感器 2 神秘的超声波距离传感器](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BC%A0%E6%84%9F%E5%99%A8-2-%E7%A5%9E%E7%A7%98%E7%9A%84%E8%B6%85%E5%A3%B0%E6%B3%A2%E8%B7%9D%E7%A6%BB%E4%BC%A0%E6%84%9F%E5%99%A8)
+
+[Yanshee传感器 3 懂礼貌的触摸传感器](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BC%A0%E6%84%9F%E5%99%A8-3-%E6%87%82%E7%A4%BC%E8%B2%8C%E7%9A%84%E8%A7%A6%E6%91%B8%E4%BC%A0%E6%84%9F%E5%99%A8)
+
 [Yanshee传感器 4 知轻重的压力传感器](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BC%A0%E6%84%9F%E5%99%A8-4-%E7%9F%A5%E8%BD%BB%E9%87%8D%E7%9A%84%E5%8E%8B%E5%8A%9B%E4%BC%A0%E6%84%9F%E5%99%A8)
 
 [Yanshee传感器 5 懂色彩的颜色传感器](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BC%A0%E6%84%9F%E5%99%A8-5-%E6%87%82%E8%89%B2%E5%BD%A9%E7%9A%84%E9%A2%9C%E8%89%B2%E4%BC%A0%E6%84%9F%E5%99%A8)
