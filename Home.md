@@ -18,6 +18,8 @@ Welcome to the YanShee-Curriculum wiki!
 
 [Yanshee 传感器 7 让机器人摔倒后自动爬起](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BC%A0%E6%84%9F%E5%99%A8-7-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%91%94%E5%80%92%E5%90%8E%E8%87%AA%E5%8A%A8%E7%88%AC%E8%B5%B7)
 
+[Yanshee声音原理 1 声音传播中的秘密](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E5%A3%B0%E9%9F%B3%E5%8E%9F%E7%90%86-1-%E5%A3%B0%E9%9F%B3%E4%BC%A0%E6%92%AD%E4%B8%AD%E7%9A%84%E7%A7%98%E5%AF%86)
+
 [Yanshee人工智能 1 人工智能的多彩世界](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-1-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%9A%84%E5%A4%9A%E5%BD%A9%E4%B8%96%E7%95%8C)
 
 [Yanshee 人工智能 2 让机器人能听懂你说的话](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-2-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%83%BD%E5%90%AC%E6%87%82%E4%BD%A0%E8%AF%B4%E7%9A%84%E8%AF%9D)
