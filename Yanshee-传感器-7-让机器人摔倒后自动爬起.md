@@ -151,6 +151,7 @@ if (0 != ret):
         print ("Can not connect to robot %s" % robotinfo.acName)
         exit(1)
 #---------------------------Read Sensor Value-------------------------------
+isInterrputed = 1
 gyro_size = 96
 gyro_sensor = api.UBTEDU_ROBOTGYRO_SENSOR_T()
 while True:
@@ -165,16 +166,24 @@ while True:
             print("Read dEulerzValue : %f" % (gyro_sensor.dEulerzValue))
 			
 	if gyro_sensor.dEulerxValue > 160 or gyro_sensor.dEulerxValue < -160:
-		print 'getup from fall back'
+		print 'Detected fall backward, I am going to get up'
+		ret = api.ubtVoiceTTS(isInterrputed, '哎呀，不好意思后脑勺着地了。赶快爬起来。')
+		if ret != 0:
+			print("Can not play TTS voice. Error code: %d" % ret)
+			exit(3)
+		print("Play TTS voice successfully!")
 		api.ubtStartRobotAction("getup_in_back", 1)
 	elif gyro_sensor.dEulerxValue > -20 and gyro_sensor.dEulerxValue < 20:
-		print 'geup from fall front'
+		print 'Detected fall forward, I am going to get up'
+		ret = api.ubtVoiceTTS(isInterrputed, '哎呀，不好意思脸着地了，没有人看见吧。')
+		if ret != 0:
+			print("Can not play TTS voice. Error code: %d" % ret)
+			exit(3)
 		api.ubtStartRobotAction("getup_in_front", 1)
 
 #---------------------------Disconnect--------------------------------------
 api.ubtRobotDisconnect("SDK","1","127.0.0.1")
 api.ubtRobotDeinitialize()
-
 ```
  将上面代码保存到fall_manager.py中,运行后，将机器人放到，看它是不是能自动爬起来呢？
 
