@@ -66,13 +66,26 @@ iii.	寻找降维后矩阵最短距离
 
 i.	计算类内散度矩阵Sw
 
+![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project17/formula_8.PNG)
+
 ii.	计算类间散度矩阵Sb
+
+![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project17/formula_9.PNG)
 
 iii.    〖S^(-1)〗_w S_b
 
 iv.	计算〖S^(-1)〗_w S_b的最大的d个特征值和对应的d个特征向量,得到投影矩阵
 
+![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project17/formula_10.PNG)
+
 v.	对样本集中的每一个样本特征xi,转化为新的样本(例，根据实际行列情况变换W)
+
+![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project17/formula_11.PNG)
+
+得到新输出样本集
+
+![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project17/formula_12.PNG)
+
 
 ## PCA vs LDA
 
