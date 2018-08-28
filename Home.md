@@ -12,11 +12,9 @@ Welcome to the YanShee-Curriculum wiki!
 
 [Yanshee传感器 4 知轻重的压力传感器](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BC%A0%E6%84%9F%E5%99%A8-4-%E7%9F%A5%E8%BD%BB%E9%87%8D%E7%9A%84%E5%8E%8B%E5%8A%9B%E4%BC%A0%E6%84%9F%E5%99%A8)
 
-[Yanshee传感器 5 懂色彩的颜色传感器](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BC%A0%E6%84%9F%E5%99%A8-5-%E6%87%82%E8%89%B2%E5%BD%A9%E7%9A%84%E9%A2%9C%E8%89%B2%E4%BC%A0%E6%84%9F%E5%99%A8)
+[Yanshee传感器 5 知冷暖的温湿度传感器](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BC%A0%E6%84%9F%E5%99%A8-6-%E7%9F%A5%E5%86%B7%E6%9A%96%E7%9A%84%E6%B8%A9%E6%B9%BF%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8)
 
-[Yanshee传感器 6 知冷暖的温湿度传感器](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BC%A0%E6%84%9F%E5%99%A8-6-%E7%9F%A5%E5%86%B7%E6%9A%96%E7%9A%84%E6%B8%A9%E6%B9%BF%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8)
-
-[Yanshee 传感器 7 让机器人摔倒后自动爬起](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BC%A0%E6%84%9F%E5%99%A8-7-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%91%94%E5%80%92%E5%90%8E%E8%87%AA%E5%8A%A8%E7%88%AC%E8%B5%B7)
+[Yanshee 传感器 6 让机器人摔倒后自动爬起](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BC%A0%E6%84%9F%E5%99%A8-7-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%91%94%E5%80%92%E5%90%8E%E8%87%AA%E5%8A%A8%E7%88%AC%E8%B5%B7)
 
 [Yanshee声音原理 1 声音传播中的秘密](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E5%A3%B0%E9%9F%B3%E5%8E%9F%E7%90%86-1-%E5%A3%B0%E9%9F%B3%E4%BC%A0%E6%92%AD%E4%B8%AD%E7%9A%84%E7%A7%98%E5%AF%86)
 
@@ -28,8 +26,10 @@ Welcome to the YanShee-Curriculum wiki!
 
 [Yanshee 人工智能 4 图像及视频记录中的奥妙](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-4-%E5%9B%BE%E5%83%8F%E5%8F%8A%E8%A7%86%E9%A2%91%E8%AE%B0%E5%BD%95%E4%B8%AD%E7%9A%84%E5%A5%A5%E5%A6%99)
 
-[Yanshee 人工智能 5 让机器人捕捉你的脸](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-5-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8D%95%E6%8D%89%E4%BD%A0%E7%9A%84%E8%84%B8)
+[Yanshee 人工智能 5 ](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BC%A0%E6%84%9F%E5%99%A8-5-%E6%87%82%E8%89%B2%E5%BD%A9%E7%9A%84%E9%A2%9C%E8%89%B2%E4%BC%A0%E6%84%9F%E5%99%A8)
 
-[Yanshee 人工智能 6 让机器人看脸辨人](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-6-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9C%8B%E8%84%B8%E8%BE%A8%E4%BA%BA)
+[Yanshee 人工智能 6 让机器人捕捉你的脸](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-5-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8D%95%E6%8D%89%E4%BD%A0%E7%9A%84%E8%84%B8)
 
-[Yanshee 人工智能 7 让机器人看图识物](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-7-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9C%8B%E5%9B%BE%E8%AF%86%E7%89%A9)
+[Yanshee 人工智能 7 让机器人看脸辨人](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-6-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9C%8B%E8%84%B8%E8%BE%A8%E4%BA%BA)
+
+[Yanshee 人工智能 8 让机器人看图识物](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-7-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9C%8B%E5%9B%BE%E8%AF%86%E7%89%A9)
