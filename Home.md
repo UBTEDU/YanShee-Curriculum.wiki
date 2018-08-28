@@ -26,7 +26,7 @@ Welcome to the YanShee-Curriculum wiki!
 
 [Yanshee 人工智能 4 图像及视频记录中的奥妙](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-4-%E5%9B%BE%E5%83%8F%E5%8F%8A%E8%A7%86%E9%A2%91%E8%AE%B0%E5%BD%95%E4%B8%AD%E7%9A%84%E5%A5%A5%E5%A6%99)
 
-[Yanshee 人工智能 5 能分辨颜色的机器人视觉](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BC%A0%E6%84%9F%E5%99%A8-5-%E6%87%82%E8%89%B2%E5%BD%A9%E7%9A%84%E9%A2%9C%E8%89%B2%E4%BC%A0%E6%84%9F%E5%99%A8)
+[Yanshee 人工智能 5 能分辨颜色的机器人视觉](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD5-%E8%83%BD%E5%88%86%E8%BE%A8%E9%A2%9C%E8%89%B2%E7%9A%84%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%A7%86%E8%A7%89)
 
 [Yanshee 人工智能 6 让机器人捕捉你的脸](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-5-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8D%95%E6%8D%89%E4%BD%A0%E7%9A%84%E8%84%B8)
 
