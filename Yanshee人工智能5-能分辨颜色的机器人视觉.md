@@ -41,10 +41,12 @@ HSV颜色空间的模型对应于圆柱坐标系中的一个圆锥形子集，�
 ![Yanshee身上的摄像头](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project9/Yanshee%E6%91%84%E5%83%8F%E5%A4%B4.png)
 
 
+
 # 举例：通过python编程实现Camera识别颜色的应用场景体验
 
 ## 基础实验：
 我们通过Yanshee 树莓派摄像头进行python代码编程，实现机器人识别红、蓝、黄、绿等颜色的功能，然后执行相关代码：
+
 ```
 #!/usr/bin/python
 # -*- coding: UTF-8 -*-
@@ -56,25 +58,19 @@ from picamera import PiCamera
 import numpy as np
 import cv2
 
-
 # define HSV color value
 red_min = np.array([0, 128, 46])
 red_max = np.array([5, 255,  255])
 red2_min = np.array([156, 128,  46])
 red2_max = np.array([180, 255,  255])
-
 green_min = np.array([35, 128, 46])
 green_max = np.array([77, 255, 255])
-
 blue_min = np.array([100, 128, 46]) 
 blue_max = np.array([124, 255, 255]) 
-
 yellow_min = np.array([15, 128, 46])
 yellow_max = np.array([34, 255, 255])
-
 black_min = np.array([0,  0,  0]) 
 black_max = np.array([180, 255, 10])
-
 white_min = np.array([0, 0, 70]) 
 white_max = np.array([180, 30, 255]) 
 
@@ -133,7 +129,7 @@ for frame in camera.capture_continuous(rawCapture, format="bgr", use_video_port=
 ```
 
 ## 高级实验：会过红绿灯的Yanshee
-     Yanshee机器人在模拟红绿灯环境下，先看到红灯后停止前进并蹲下休息，看到绿灯后起立并走过马路。语音播报：“主人，我已成功通过红绿灯”。
+Yanshee机器人在模拟红绿灯环境下，先看到红灯后停止前进并蹲下休息，看到绿灯后起立并走过马路。语音播报：“主人，我已成功通过红绿灯”。
 
 
 # 应用场景：
