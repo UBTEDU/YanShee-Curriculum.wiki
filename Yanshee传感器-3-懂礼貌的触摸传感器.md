@@ -48,7 +48,7 @@ Yanshee配套的触摸传感器：
 
 ![原理框图](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project7/%E5%8E%9F%E7%90%86%E6%A1%86%E5%9B%BE.png) 
 
-# Yanshee机器人身上的触摸传感器安装图
+## Yanshee机器人身上的触摸传感器安装图
 
 ![Yanshee身上的触摸传感器安装图](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project7/Yanshee_%E8%A7%A6%E6%91%B8.png)
 
