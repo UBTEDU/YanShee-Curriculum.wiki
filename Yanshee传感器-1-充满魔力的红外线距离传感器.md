@@ -30,10 +30,14 @@ Yanshee机器人一台、红外测距传感器一个
 
 ![普通红外传感器](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project5/%E6%99%AE%E9%80%9A%E7%BA%A2%E5%A4%96%E4%BC%A0%E6%84%9F%E5%99%A8.png) 
 
-硬件连接图：
+Yanshee配套的红外传感器：
 
-![硬件连接图](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project5/%E7%A1%AC%E4%BB%B6%E8%BF%9E%E6%8E%A5%E5%9B%BE.png)：
- 
+![Yanshee的红外传感器](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project5/%E7%BA%A2%E5%A4%96sensor.png)
+
+硬件连接示意图：
+
+![树莓派连红外传感器](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project5/%E6%A0%91%E8%8E%93%E6%B4%BE_%E7%BA%A2%E5%A4%96.png)
+
 
 # 工作原理：
 红外测距传感器利用红外信号遇到障碍物距离的不同反射的强度也不同的原理，进行障碍物远近的检测。红外测距传感器具有一对红外信号发射与接收二极管，发射管发射特定频率的红外信号，接收管接收这种频率的红外信号，当红外的检测方向遇到障碍物时，红外信号反射回来被接收管接收，经过处理之后，通过数字传感器接口返回到机器人主机，机器人即可利用红外的返回信号来识别周围环境的变化。
@@ -44,7 +48,7 @@ Yanshee机器人一台、红外测距传感器一个
 
 Yanshee机器人身上的红外传感器安装图
  
-![Yanshee机器人身上的红外传感器安装图](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project5/Yanshee%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BA%AB%E4%B8%8A%E7%9A%84%E7%BA%A2%E5%A4%96%E4%BC%A0%E6%84%9F%E5%99%A8%E5%AE%89%E8%A3%85%E5%9B%BE.png)
+![Yanshee身上的红外传感器安装图](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project5/Yanshee_%E7%BA%A2%E5%A4%96.png)
 
 举例：通过python编程实现红外距离数据读取
 基础实验：基本数据读取，我们通过相应的Yanshee SDK API 实现了红外传感器数据读取的过程。
