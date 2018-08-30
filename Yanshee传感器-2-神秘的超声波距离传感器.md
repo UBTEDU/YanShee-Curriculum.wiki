@@ -30,13 +30,13 @@ Yanshee机器人一台、超声波测距传感器一个
 
 ## 实物图：
 
-### 普通超声波距离传感器：
+### Yanshee的超声波距离传感器：
 
-![普通超声波距离传感器](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project6/%E6%99%AE%E9%80%9A%E8%B6%85%E5%A3%B0%E6%B3%A2%E8%B7%9D%E7%A6%BB%E4%BC%A0%E6%84%9F%E5%99%A8.png)
+![Yanshee的超声波传感器](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project6/%E8%B6%85%E5%A3%B0%E6%B3%A2sensor.png)
  
-### 硬件连接图：
+### 硬件连接图（树莓派举例）：
 
-![硬件连接图](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project6/%E7%A1%AC%E4%BB%B6%E8%BF%9E%E6%8E%A5%E5%9B%BE.png) 
+![树莓派连接超声波](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project6/%E6%A0%91%E8%8E%93%E6%B4%BE_%E8%B6%85%E5%A3%B0%E6%B3%A2.png)
 
 # 工作原理：
 
@@ -48,7 +48,7 @@ Yanshee机器人一台、超声波测距传感器一个
 
 Yanshee机器人身上的超声波传感器安装图
  
-![Yanshee机器人身上的超声波传感器安装图](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project6/Yanshee%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BA%AB%E4%B8%8A%E7%9A%84%E8%B6%85%E5%A3%B0%E6%B3%A2%E4%BC%A0%E6%84%9F%E5%99%A8%E5%AE%89%E8%A3%85%E5%9B%BE.png)
+![Yanshee身上的超声波传感器](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project6/Yanshee_%E8%B6%85%E5%A3%B0%E6%B3%A2.png)
 
 # 举例：通过python编程实现超声波距离数据读取及趣味场景实现
 
