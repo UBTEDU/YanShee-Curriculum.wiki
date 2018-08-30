@@ -33,9 +33,14 @@ Yanshee机器人一台、触摸传感器一个
 树莓派Rasbian系统、python环境
 
 ## 实物图：
+
+Yanshee配套的触摸传感器：
+
+![触摸传感器](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project7/%E8%A7%A6%E6%91%B8sensor.png)
+
 触摸传感器硬件连接图：
 
-![硬件连接图](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project7/%E7%A1%AC%E4%BB%B6%E8%BF%9E%E6%8E%A5%E5%9B%BE.png)
+![树莓派连触摸传感器](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project7/%E6%A0%91%E8%8E%93%E6%B4%BE_%E8%A7%A6%E6%91%B8.png)
  
 # 工作原理：
 触摸传感器，采用电容式触摸感应技术、通过检测人体的电容变化来检测传感器周围是否有手指。通过MCU对这种变化来读取数字值，进而测得相应的触摸电容感应结果，输出相应的操作。
@@ -45,10 +50,11 @@ Yanshee机器人一台、触摸传感器一个
 
 # Yanshee机器人身上的触摸传感器安装图
 
-![Yanshee机器人身上的触摸传感器安装图](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project7/Yanshee%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BA%AB%E4%B8%8A%E7%9A%84%E8%A7%A6%E6%91%B8%E4%BC%A0%E6%84%9F%E5%99%A8%E5%AE%89%E8%A3%85%E5%9B%BE.png) 
+![Yanshee身上的触摸传感器安装图](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project7/Yanshee_%E8%A7%A6%E6%91%B8.png)
 
 # 举例：通过python编程实现触摸传感器应用场景体验
-基础实验：基本数据读取，我们通过Yanshee SDK API进行python代码编程。然后执行相关代码：
+## 基础实验：
+基本数据读取，我们通过Yanshee SDK API进行python代码编程。然后执行相关代码：
 
 ```
 #!/usr/bin/python
@@ -92,7 +98,7 @@ RobotApi.ubtRobotDeinitialize()
 
 # 结果输出分析：
 结果为0代表没有触摸发生，结果为1代表左边被触摸，结果为2代表右边被触摸，结果为3代表两边同时被触摸。总之，为0就没被触摸，其它就被触摸，来判断是否有人与机器人握手。
-高级实验：会握手的Yanshee
+## 高级实验：会握手的Yanshee
 首先Yanshee机器人会伸出手来，对实验者说：“你好，我们可以握握手吗？”，这时实验者把手递过去，用手触摸机器人胳膊上的触摸传感器，此时机器人感受到人手触摸信号，并上下摇动自己的手臂，同时说：“非常感谢您的光临！我是您的智能机器人助手Yanshee，祝您玩的愉快！”。当人手离开的时候，机器人手臂回到正常位置，并说：“认识您很高兴，再会！”
 
 # 拓展阅读：
