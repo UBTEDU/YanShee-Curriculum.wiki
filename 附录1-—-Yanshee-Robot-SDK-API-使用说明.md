@@ -11,11 +11,11 @@ bool  ubtGetSWVersion(int Type, char*Version, int VersionLen)
 ### 描述：
 获取机器的硬件版本信息
 ### 参数：
-### 【Type】
+#### 【Type】
  0 为STM32 app版本；1~20为舵机版本；30：为SDK版本；31：为Raspberry APP版本
-### 【Version】
+#### 【Version】
 对应的版本信息字符串，最长为20Byte
-### 【VersionLen】
+#### 【VersionLen】
 版本字符串长度，最大为20Byte
 ### 返回值：
 -1-- 操作失败；0 -- 操作成功
