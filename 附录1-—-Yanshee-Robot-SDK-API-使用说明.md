@@ -5,19 +5,21 @@
 # Yanshee——API接口说明
 
 ## 软件版本   
-名称：
+### 名称：
 bool  ubtGetSWVersion(int Type, char*Version, int VersionLen)
-描述：
+### 描述：
 获取机器的硬件版本信息
-参数：
+### 参数：
 【Type】
  0 为STM32 app版本；1~20为舵机版本；30：为SDK版本；31：为Raspberry APP版本
  【Version】
 对应的版本信息字符串，最长为20Byte
 【VersionLen】
 版本字符串长度，最大为20Byte
-返回值：-1-- 操作失败；0 -- 操作成功
-调用方式：同步
+### 返回值：
+-1-- 操作失败；0 -- 操作成功
+### 调用方式：
+同步
 
 ## 读取机器状态  
 名称	bool  ubtGetRobotStatus(int Type, char* Status)
