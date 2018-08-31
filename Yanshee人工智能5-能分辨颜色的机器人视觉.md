@@ -25,15 +25,17 @@ HSV颜色空间的模型对应于圆柱坐标系中的一个圆锥形子集，�
 
 
 # 环境准备：
-硬件需求：Yanshee机器人一台、颜色测试面板一张
-软件需求：树莓派Rasbian系统、python环境
+## 硬件：
+Yanshee机器人一台、颜色测试面板一张
+## 软件：
+树莓派Rasbian系统、python环境
 ## 实物图：
 树莓派直连摄像头：
 硬件连接图：（树莓派原装CSI接口摄像头）
 
  ![树莓派CSI摄像头](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project9/%E6%A0%91%E8%8E%93%E6%B4%BEcamera.jpg)
 
-## 工作原理：
+# 工作原理：
 摄像头识别颜色原理： 通过将摄像头成像的RGB图片转换成HSV色彩空间里的值，经过图像二值化，判断对应的区域是否属于某种颜色的HSV值范围，最终确定被识别颜色是哪种颜色，并输出识别结果。
 
 ## Yanshee机器人身上的摄像头位置图
