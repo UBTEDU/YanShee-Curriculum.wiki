@@ -314,7 +314,7 @@ int ubtReportStatusToApp(char* name, char *string)
 ### 名称：
 int   ubtVisionDetect ( char *Type, char *Value, int Timeout)
 ### 描述：
-检测是否看到xxx
+检测是否看到人脸或者人手并返回人脸或人手个数。
 ### 参数：
 #### 【type】
  检测类型，取值：face 人脸，hand 手;
