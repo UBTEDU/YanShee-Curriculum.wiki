@@ -48,7 +48,7 @@ Yanshee身上的压力传感器是薄膜压力传感器，本质上属于压阻�
 
 ![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project8/MCU.png)
 
-# Yanshee机器人身上的压力传感器及其安装图
+### Yanshee机器人身上的压力传感器及其安装图
 
 ![Yanshee身上的压力传感器](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project8/Yanshee_%E5%8E%8B%E5%8A%9B.png)
 
@@ -60,8 +60,8 @@ Yanshee身上的压力传感器是薄膜压力传感器，本质上属于压阻�
 #!/usr/bin/python
 # _*_ coding: utf-8 -*-
 
-importtime
-importRobotApi
+import time
+import RobotApi
 
 RobotApi.ubtRobotInitialize()
 #------------------------------Connect----------------------------------
@@ -95,8 +95,10 @@ print("Read Press Sensor Value: %d Kg "% (press_sensor.iValue))
 RobotApi.ubtRobotDisconnect("SDK","1",gIPAddr)
 RobotApi.ubtRobotDeinitialize()
 ```
+
 ## 高级实验：Yanshee的减压歌
 根据不同的压力值，让Yanshee机器人为我们唱出各种趣味横生的不同歌曲。压力越大唱的歌曲越快节奏、压力越小唱的歌曲越悠闲。
+
 
 # 应用场景：
 实际生活中的电子秤、工业、医疗等相关的场合都是压力传感器的使用场景。压力传感器是工业实践中最为常用的一种传感器，其广泛应用于各种工业自控环境，涉及水利水电、铁路交通、智能建筑、生产自控、航空航天、军工、石化、油井、电力、船舶、机床、管道等众多行业。
