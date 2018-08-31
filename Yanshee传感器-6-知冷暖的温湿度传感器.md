@@ -38,12 +38,17 @@ Yanshee机器人一台、温湿度传感器一个、HDMI线、HDMI显示器
 树莓派Rasbian系统、python环境
 
 ## 实物图
-温湿度传感器：举例：DS18B20。
+常用温湿度传感器：举例：DS18B20。
 
 ![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project10/%E6%B8%A9%E6%B9%BF%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8.png)
 
+Yanshee配套的温湿度传感器：
+
+![温湿度sensor](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project10/%E6%B8%A9%E6%B9%BF%E5%BA%A6sensor.png)
+
 ## Yanshee身上的温湿度传感器安装图
-![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project10/%E6%B8%A9%E6%B9%BF%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8%E5%AE%89%E8%A3%85%E5%9B%BE.png)
+
+![Yanshee身上的温湿度传感器](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project10/Yanshee_%E6%B8%A9%E6%B9%BF%E5%BA%A6.png)
 
 # 工作原理
 温度传感器集成了测温元件和AD转换电路等，将热敏电阻值等元器件对周围环境温度的感知变化转换成为数字的温度值，经单片机通过IIC总线读取传感器的温度值，最好使用数码管或者液晶显示器等显示出来，供Yanshee机器人使用。
@@ -52,7 +57,9 @@ Yanshee机器人一台、温湿度传感器一个、HDMI线、HDMI显示器
 ![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project10/MCU.PNG)
 
 # 举例：通过python编程实现温湿度传感器应用场景体验
-基础实验：基本数据读取，我们通过Yanshee SDK API进行python代码编程。然后执行相关代码：
+
+## 基础实验：
+基本数据读取，我们通过Yanshee SDK API进行python代码编程。然后执行相关代码：
 
 ```
 #!/usr/bin/python
@@ -94,9 +101,11 @@ RobotApi.ubtRobotDisconnect("SDK","1",gIPAddr)
 RobotApi.ubtRobotDeinitialize()
 
 ```
+## 高级实验：智能家居中的Yanshee
+作为家庭中的智能助手，当检测到室温高于25℃的时候提醒主人开空调或风扇（也可以连接无线开关或遥控器来控制家电），当温度低于20℃的时候，提醒保持室温或通过无线通信自行调整家电来控制室温。
 
 # 应用场景
-实际生活中的智能手机、PAD、商场广告终端、智能音响、智能电饭煲等等各种跟触控相关的场合都是触摸传感器的使用场景。
+生活中测量室温、农业上测量种植物大棚温度和湿度、工业上各种安全作业温度等等全部都离不开温湿度传感器，因此温湿度传感器是我们最为常用的传感器之一，基本上各行各业都有它们的身影。
 
 # 拓展阅读
-后续有了温湿度传感器我们就可以通过它获得机器人感受到的温度等参数来做出自己的行为规范或者为主人做出各种行为决策建议。它就像是机器人的皮肤触觉，让机器人变的更加聪明智慧。
+后续有了温湿度传感器我们就可以通过它获得机器人感受到的温度等参数来做出自己的行为规范或者为主人做出各种行为决策建议。它就像是机器人的体表监控器，让机器人变的更加聪明智慧。
