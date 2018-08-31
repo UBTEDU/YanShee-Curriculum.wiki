@@ -50,8 +50,10 @@ Yanshee机器人身上的红外传感器安装图
  
 ![Yanshee身上的红外传感器安装图](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project5/Yanshee_%E7%BA%A2%E5%A4%96.png)
 
-举例：通过python编程实现红外距离数据读取
-基础实验：基本数据读取，我们通过相应的Yanshee SDK API 实现了红外传感器数据读取的过程。
+# 举例：通过python编程实现红外距离数据读取
+
+## 基础实验：
+基本数据读取，我们通过相应的Yanshee SDK API 实现了红外传感器数据读取的过程。
 
 ```
 #!/usr/bin/python
@@ -105,9 +107,9 @@ RobotApi.ubtRobotDeinitialize()
 
 ![结果输出](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project5/%E7%BB%93%E6%9E%9C%E8%BE%93%E5%87%BA.png) 
 
-# 高级实验：魔法手掌游戏
+## 高级实验：魔法手掌游戏
 
-在实验1的基础上当手靠近小于20cm时机器人后退后蹲下，当大于20cm时，机器人站立并向前走跟随，当大于30cm时机器人停止跟随做出挥手告别动作。请根据前面的实验自行编写python程序。
+在基础实验的基础上当手靠近小于20cm时机器人后退后蹲下，当大于20cm时，机器人站立并向前走跟随，当大于30cm时机器人停止跟随做出挥手告别动作。请根据前面的实验自行编写python程序。
 
 # 应用场景：
 
