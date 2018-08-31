@@ -131,118 +131,201 @@ int ubtReadSensorValueByAddr (char *Type, int Addr, void *Value, int ValueLen )
 ### 描述:
 读对应地址的传感器值
 ### 参数:
-【Type】
+#### 【Type】
  gryo 陀螺仪、environment环境、infrared红外、 ultrasonic超声波、touch触摸、pressure压力
-【Addr】需要读取模块的传感器IIC地址
-【Value】返回传感器的值
-【Valuelen】返回值的长度，其中Type = gryo时Valuelen 值为 96 , environment 时为12，infrared时为4，ultrasonic时为4，touch时为4、pressure时为4.
-### 返回值：-1-- 操作失败；0 -- 操作成功
+#### 【Addr】
+需要读取模块的传感器IIC地址
+#### 【Value】
+返回传感器的值
+#### 【Valuelen】
+返回值的长度，其中Type = gryo时Valuelen 值为 96 , environment 时为12，infrared时为4，ultrasonic为4，touch为4、pressure为4.
+### 返回值：
+-1-- 操作失败；0 -- 操作成功
 ### 调用方式：
 同步
 
 ## 控制灯光 
-名称	bool  ubtSetRobotLED( char *Type, char *Color, char *Mode)
-描述	设置 机器人LED灯
-参数	【Type】button camera mic 
-【color】灯颜色 white-白  red-红  green-绿  blue-蓝  yellow-黄  purple-紫  cyan-青绿；
-【mode】off-关on-常亮 flicker-频闪 breath-呼吸 alternation 轮流
-返回值	-1-- 操作失败；0 -- 操作成功
-调用方式	同步
+### 名称：
+bool  ubtSetRobotLED( char *Type, char *Color, char *Mode)
+### 描述：
+设置 机器人LED灯
+### 参数：
+#### 【Type】
+button camera mic 
+#### 【color】
+灯颜色 white-白  red-红  green-绿  blue-蓝  yellow-黄  purple-紫  cyan-青绿；
+#### 【mode】
+off-关on-常亮 flicker-频闪 breath-呼吸 alternation 轮流
+### 返回值：
+-1-- 操作失败；0 -- 操作成功
+### 调用方式：
+同步
 
 ## 按键事件检测
-名称	int   ubtEventDetect(char *pcEventType, char *pcValue, int iTimeout)
-描述	执行动作文件
-参数	【 pcEventType】要检测事件类型，目前默认只支持button类型；
-【 pcValue】事件重复次数，0：没有发生 其它是实际发生次数；
-【 iTimeout】设置事件超时时间，最小10s,最大10min。
-返回值	-1-- 操作失败；0 -- 操作成功
-调用方式	异步
+### 名称：
+int   ubtEventDetect(char *pcEventType, char *pcValue, int iTimeout)
+### 描述：
+执行动作文件
+### 参数：
+#### 【pcEventType】
+ 要检测事件类型，目前默认只支持button类型；
+#### 【pcValue】
+ 事件重复次数，0：没有发生 其它是实际发生次数；
+#### 【iTimeout】
+设置事件超时时间，最小10s,最大10min。
+### 返回值:
+-1-- 操作失败；0 -- 操作成功
+### 调用方式:
+异步
 
 ## 播放动作文件
-名称	bool   ubtStartRobotAction (char* Name, int repeat)
-描述	执行动作文件
-参数	【Name】动作文件名，例如：push up（俯卧撑）、bow（鞠躬）等
-【Repeat】重复次数 0：连续执行 其它是实际次数
-返回值	-1-- 操作失败；0 -- 操作成功
-调用方式	异步
+### 名称:
+bool   ubtStartRobotAction (char* Name, int repeat)
+### 描述:
+执行动作文件
+### 参数:
+#### 【Name】
+ 动作文件名，例如：push up（俯卧撑）、bow（鞠躬）等
+#### 【Repeat】
+ 重复次数 0：连续执行 其它是实际次数
+### 返回值:
+-1-- 操作失败；0 -- 操作成功
+### 调用方式:
+异步
 
 ## 动作暂停
-名称	bool   ubtStopRobotAction (void)
-描述	停止执行动作文件
-参数	空
-返回值	-1-- 操作失败；0 -- 操作成功
-调用方式	同步
+### 名称:
+bool   ubtStopRobotAction (void)
+### 描述:
+停止执行动作文件
+### 参数:空
+### 返回值:
+-1-- 操作失败；0 -- 操作成功
+### 调用方式:
+同步
 
 ## 声音播放
-名称	bool  ubtPlayMusic(char*Path, char* Name)
-描述	执行声音文件
-参数	【Path】动作文件所在目录，可以为default；
-【Name】声音文件名；
-返回值	-1-- 操作失败；0 -- 操作成功
-调用方式	异步
+### 名称:
+bool  ubtPlayMusic(char*Path, char* Name)
+### 描述:
+执行声音文件
+### 参数:
+#### 【Path】
+动作文件所在目录，可以为default；
+#### 【Name】
+声音文件名；
+### 返回值:
+-1-- 操作失败；0 -- 操作成功
+### 调用方式:
+异步
 
 ## TTS播放
-名称	bool   ubtVoiceTTS ( int isInterrputed, char *tts)
-描述	将文字转成声音播放
-参数	【isInterrputed】0 不打断前面的语句 1 打断前面的语句
-【tts】文字信息
-返回值	-1-- 操作失败；0 -- 操作成功
-调用方式	异步
+### 名称:
+bool   ubtVoiceTTS ( int isInterrputed, char *tts)
+### 描述:
+将文字转成声音播放
+### 参数:
+#### 【isInterrputed】
+ 0 不打断前面的语句 1 打断前面的语句
+#### 【tts】
+需要播报的文字信息
+### 返回值:
+-1-- 操作失败；0 -- 操作成功
+### 调用方式:
+异步
 
 ## 透传指令接口
-名称	bool  ubtTransmitCMD(char*Transmit, char* Receive)
-描述	透传指令到舵机总线上
-参数	【Transmit】发送到舵机总线上的内容；
-【Receive】收到的反馈，只能收到固定20Bytes,格式参加舵机协议的起始和结束；
+### 名称:
+bool  ubtTransmitCMD(char*Transmit, char* Receive)
+### 描述:
+透传指令到舵机总线上
+### 参数:
+#### 【Transmit】
+ 发送到舵机总线上的内容；
+#### 【Receive】
+ 收到的反馈，只能收到固定20Bytes,格式参加舵机协议的起始和结束；
 注意：传输的数据内容为数据的字符形式，比如：要发送 0xfe 0x01 0x0d,则Transmit为 ”FE010D”；Receive反之。
-返回值	-1-- 操作失败；0 -- 操作成功
-调用方式	同步
+### 返回值:
+-1-- 操作失败；0 -- 操作成功
+### 调用方式:
+同步
 
 ## 检测手机状态
- 名称	int  ubtCheckAPPStatus(char* status, int timeout)
-描述	检测手机的状态
-参数	【status】 static 静止、slant_forward 前倾斜、slant_backward后倾斜、slant_left左倾斜、slant_right右倾斜、forward_and_back前后晃动、swaying左右晃动
-【timeout】检测超时时间，最小10s,最大10min;
-返回值	-1获取状态超时
-0检测ok
-调用方式	同步
+### 名称：
+int  ubtCheckAPPStatus(char* status, int timeout)
+### 描述：
+检测手机的状态
+### 参数：
+#### 【status】
+static 静止、slant_forward 前倾斜、slant_backward后倾斜、slant_left左倾斜、slant_right右倾斜、forward_and_back前后晃动、swaying左右晃动
+#### 【timeout】
+检测超时时间，最小10s,最大10min;
+### 返回值：
+-1获取状态超时，0检测ok
+### 调用方式：
+同步
 
 ## 检测是否听到xxx
- 名称	int  ubtDetectVoiceMsg(char* buf, int timeout)
-描述	检测是否听到
-参数	【buf】 文字内容（utf-8编码）
-【timeout】检测超时时间，最小10s,最大10min;
-返回值	-1获取状态超时、
-0检测ok
-调用方式	同步
+### 名称：
+int  ubtDetectVoiceMsg(char* buf, int timeout)
+### 描述：
+检测是否听到
+### 参数：	
+#### 【buf】
+ 文字内容（utf-8编码）
+#### 【timeout】
+检测超时时间，最小10s,最大10min;
+### 返回值：
+-1获取状态超时、0检测ok
+### 调用方式：
+同步
 
 ## 拍照
- 名称	int  ubtTakeAPhoto(char* Name，  int NameLen)
-描述	拍一张图片
-参数	【Name】 图标名字，不带后缀（.jpg），如果为空则按照：img_yyyymmdd_hhmmss.jpg
-【NameLen】图片名称长度
-返回值	-1获取状态超时
-0检测ok
-调用方式	同步
+### 名称：
+int  ubtTakeAPhoto(char* Name，  int NameLen)
+### 描述：
+拍一张图片
+### 参数:
+#### 【Name】
+ 图标名字，不带后缀（.jpg），如果为空则按照：img_yyyymmdd_hhmmss.jpg
+#### 【NameLen】
+ 图片名称长度
+### 返回值：
+-1获取状态超时、0检测ok
+### 调用方式：
+同步
 
 ## 上报状态
-名称	int ubtReportStatusToApp(char* name, char *string)
-描述	上报状态到APP
-参数	【name】系统参数
-【string】向手机上报的状态，目前有：start、run、finish
-返回值	-1成功
-0失败
-调用方式	同步
+### 名称：
+int ubtReportStatusToApp(char* name, char *string)
+### 描述：
+上报状态到APP
+### 参数：
+#### 【name】
+系统参数
+#### 【string】
+向手机上报的状态，目前有：start、run、finish
+### 返回值：
+-1成功、0失败
+### 调用方式：
+同步
 
 ## 视觉检测接口
- 名称	int   ubtVisionDetect ( char *Type, char *Value, int Timeout)
-描述	检测是否看到xxx
-参数	【type】检测类型，取值：face 人脸，hand 手;
-【value】返回检测到的人脸个数或者人手个数
-【timeout】检测超时时间，最小10s,最大10min;
-返回值	-1获取状态超时、
-0检测ok
-调用方式	同步
+### 名称：
+int   ubtVisionDetect ( char *Type, char *Value, int Timeout)
+### 描述：
+检测是否看到xxx
+### 参数：
+#### 【type】
+ 检测类型，取值：face 人脸，hand 手;
+#### 【value】
+ 返回检测到的人脸个数或者人手个数
+#### 【timeout】
+ 检测超时时间，最小10s,最大10min;
+### 返回值：
+-1获取状态超时、0检测ok
+### 调用方式：
+同步
 
 # 调用举例
 ## Python调用举例
