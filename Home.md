@@ -14,7 +14,7 @@ Welcome to the YanShee-Curriculum wiki!
 
 [Yanshee传感器-5 知冷暖的温湿度传感器](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BC%A0%E6%84%9F%E5%99%A8-6-%E7%9F%A5%E5%86%B7%E6%9A%96%E7%9A%84%E6%B8%A9%E6%B9%BF%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8)
 
-[Yanshee传感器-6 让机器人摔倒后自动爬起](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BC%A0%E6%84%9F%E5%99%A8-7-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%91%94%E5%80%92%E5%90%8E%E8%87%AA%E5%8A%A8%E7%88%AC%E8%B5%B7)
+[Yanshee传感器-6 让机器人摔倒后自动爬起](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BC%A0%E6%84%9F%E5%99%A8-6-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%91%94%E5%80%92%E5%90%8E%E8%87%AA%E5%8A%A8%E7%88%AC%E8%B5%B7)
 
 [Yanshee声音原理-1 声音传播中的秘密](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E5%A3%B0%E9%9F%B3%E5%8E%9F%E7%90%86-1-%E5%A3%B0%E9%9F%B3%E4%BC%A0%E6%92%AD%E4%B8%AD%E7%9A%84%E7%A7%98%E5%AF%86)
 
