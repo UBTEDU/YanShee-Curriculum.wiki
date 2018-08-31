@@ -23,81 +23,122 @@ bool  ubtGetSWVersion(int Type, char*Version, int VersionLen)
 同步
 
 ## 读取机器状态  
-名称	bool  ubtGetRobotStatus(int Type, char* Status)
-描述	获取机器的状态信息
-参数	【Type】
-1 为播放状态（Status：2 暂停， 1 播放，0空闲）；
-2 为音量（Status：0~ff）；
-3 为电量（Status：
-       [0]是否充电（0否，1是），
-      [1-2]电压值(mv，十六进制，高位在前)，
-      [3
-]电量百分比（取值范围0~100，十六进制）；
-
-返回值	-1-- 操作失败；0 -- 操作成功
-调用方式	同步
+### 名称：
+bool  ubtGetRobotStatus(int Type, char* Status)
+### 描述：
+获取机器的状态信息
+### 参数：
+#### 【Type】
+1 为播放状态（Status：2 暂停， 1 播放，0空闲）；2 为音量（Status：0—ff）；3 为电量（Status：[0]是否充电（0否，1是），[1-2]电压值(mv，十六进制，高位在前)，[3]电量百分比（取值范围0~100，十六进制）
+### 返回值:
+-1-- 操作失败；0 -- 操作成功
+### 调用方式:
+同步
 
 ## 舵机控制
-名称	int ubtSetRobotServo(UBTEDU_ROBOTSERVO_T *servoAngle, int iTime);
-描述	控制 单个、多个、所有 舵机的运动
-参数	【servoAngle】包含了1到17号舵机的0 – 180度对应角度。
-【Time】舵机运行时间，单位为20ms（最小大于10）
-返回值	 -1为失败， 0为成功
-调用方式	同步
-
-举例：此接口举例向前请参考第四节例3部分。
-
+### 名称：
+int ubtSetRobotServo(UBTEDU_ROBOTSERVO_T *servoAngle, int iTime);
+### 描述：
+控制 单个、多个、所有 舵机的运动
+### 参数：
+#### 【servoAngle】
+包含了1到17号舵机的0 – 180度对应角度。
+#### 【Time】
+舵机运行时间，单位为20ms（最小大于10）
+### 返回值：
+-1为失败， 0为成功
+### 调用方式：
+同步
+### 举例：
+此接口举例向前请参考第四节例3部分。
 另外，Yanshee机器人正面舵机分布说明图如下：
- 
+
+![舵机分布图](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/appendix1/%E8%88%B5%E6%9C%BA%E5%88%86%E5%B8%83%E5%9B%BE.png)
+
 ## 舵机回读
-名称	void  ubtGetRobotServo(UBTEDU_ROBOTSERVO_T *servoAngle)
-描述	回读 单个、多个、所有舵机的角度，直接返回全部舵机角度值，通过类似下面结构来读取：
+### 名称：
+void  ubtGetRobotServo(UBTEDU_ROBOTSERVO_T *servoAngle)
+### 描述：
+回读 单个、多个、所有舵机的角度，直接返回全部舵机角度值，通过类似下面结构来读取：
+```
 servoinfo = RobotApi.UBTEDU_ROBOTSERVO_T()
 servoinfo.SERVO1_ANGLE
 servoinfo.SERVO2_ANGLE
 ...........................
 servoinfo.SERVO17_ANGLE
-参数	【servoAngle】 0 - 180 对应舵机角度，值为255表示舵机无应答
-返回值	-1-- 操作失败；0 -- 操作成功
-调用方式	同步
 
-举例：详情请参考第四部分第4个例子：读取舵机举例。
+```
+### 参数：
+【servoAngle】 0 - 180 对应舵机角度，值为255表示舵机无应答
+### 返回值：
+-1-- 操作失败；0 -- 操作成功
+### 调用方式：
+同步
+### 举例：
+详情请参考第四部分第4个例子：读取舵机举例。
 
 ## 音量调节
-名称	bool  ubtSetRobotVolume(int Volume)
-描述	设置音量
-参数	【Volume】音量取值范围0~255
-返回值	-1-- 操作失败；0 -- 操作成功
-调用方式	同步
+### 名称：
+bool  ubtSetRobotVolume(int Volume)
+### 描述：
+设置机器人音量
+### 参数：
+【Volume】音量取值范围0~255
+### 返回值：
+-1-- 操作失败；0 -- 操作成功
+### 调用方式：
+同步
 
 ## 局部动作控制 
-名称	bool ubtSetRobotMotion(char* Type,  char* direct,  int speed, int repeat)
-描述	控制机器人做局部动作，例如：蹲下、举手、
-参数	【Type】：crouch蹲下、raise 举手、 stretch 伸手、come on招手、wave挥手、bend 弯曲、walk 走路、turn around 转身、head 转动头部、bow鞠躬；
-【direct】：left 左、right右、both双手、front前、back后;
-【speed】：1/2/3/4/5（五个速度等级，依次更快），默认为3；
-【Repeat】重复次数；
-返回值	-1-- 操作失败；0 -- 操作成功
-调用方式	同步
+### 名称：
+bool ubtSetRobotMotion(char* Type,  char* direct,  int speed, int repeat)
+### 描述：
+控制机器人做局部动作，例如：蹲下、举手、
+### 参数：
+#### 【Type】
+ crouch蹲下、raise 举手、 stretch 伸手、come on招手、wave挥手、bend 弯曲、walk 走路、turn around 转身、head 转动头部、bow鞠躬；
+#### 【direct】
+ left 左、right右、both双手、front前、back后;
+#### 【speed】
+ 1/2/3/4/5（五个速度等级，依次更快），默认为3；
+#### 【Repeat】
+重复次数
+### 返回值：
+-1-- 操作失败；0 -- 操作成功
+### 调用方式：
+同步
 
 ## 读取传感器值
-名称	int ubtReadSensorValue( char *Type, void *Value, int ValueLen)
-描述	读传感器值（默认读取一个低位地址）
-参数	【Type】 gryo 陀螺仪、environment环境、board板上、infrared红外、 ultrasonic超声波、touch触摸、color颜色、pressure压力、gas气体
-【Value】返回传感器的值
-【Valuelen】返回值的长度，其中Type = gryo时Valuelen 值为 96 , environment 时为12，infrared时为4，ultrasonic时为4，touch时为4、pressure时为4.
-返回值	-1-- 操作失败；0 -- 操作成功
-调用方式	同步
+### 名称：
+int ubtReadSensorValue( char *Type, void *Value, int ValueLen)
+### 描述：
+读传感器值（默认读取一个低位地址）
+### 参数：
+#### 【Type】
+ gryo 陀螺仪、environment环境、board板上、infrared红外、 ultrasonic超声波、touch触摸、color颜色、pressure压力、gas气体
+#### 【Value】
+ 返回传感器的值
+#### 【Valuelen】
+返回值的长度，其中Type = gryo时Valuelen 值为 96 , environment 时为12，infrared时为4，ultrasonic时为4，touch时为4、pressure为4.
+### 返回值:
+-1-- 操作失败；0 -- 操作成功
+### 调用方式:
+同步
 
 ## 根据ID读取传感器值
-名称	int ubtReadSensorValueByAddr (char *Type, int Addr, void *Value, int ValueLen )
-描述	读对应地址的传感器值
-参数	【Type】 gryo 陀螺仪、environment环境、infrared红外、 ultrasonic超声波、touch触摸、pressure压力
+### 名称:
+int ubtReadSensorValueByAddr (char *Type, int Addr, void *Value, int ValueLen )
+### 描述:
+读对应地址的传感器值
+### 参数:
+【Type】
+ gryo 陀螺仪、environment环境、infrared红外、 ultrasonic超声波、touch触摸、pressure压力
 【Addr】需要读取模块的传感器IIC地址
 【Value】返回传感器的值
 【Valuelen】返回值的长度，其中Type = gryo时Valuelen 值为 96 , environment 时为12，infrared时为4，ultrasonic时为4，touch时为4、pressure时为4.
-返回值	-1-- 操作失败；0 -- 操作成功
-调用方式	同步
+### 返回值：-1-- 操作失败；0 -- 操作成功
+### 调用方式：
+同步
 
 ## 控制灯光 
 名称	bool  ubtSetRobotLED( char *Type, char *Color, char *Mode)
