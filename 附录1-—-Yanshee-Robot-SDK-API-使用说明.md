@@ -3,7 +3,7 @@
 
 本文档是开发优必选机器人(Yanshee)应用程序的用户使用指南。第三方开发者可以通过接入SDK控制机器人的各舵机转动和读传感器值，还集成人脸识别和手势识别等。本文主要描述SDK的使用方法，用于指导开发人员快速进行基于Python/JAVA/JS等语言的应用开发。
 
-# Yanshee——API接口说明
+# Yanshee API接口说明
 
 ## 读取软件版本
 ### 名称：
@@ -210,6 +210,7 @@ servoinfo.SERVO17_ANGLE
 
 我们开发时候只需要修改虚线部分以内的代码即可。（如下图中红色方框部分）
  
+![附录code1](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/appendix1/%E9%99%84%E5%BD%95code.png)
 
 这句话的意思是让机器人举左手，速度为3，重复1次。请参考上一节局部动作控制API接口说明。
 这里我们的Type填写的是raise，direct填的是left，speed写的3，Repeat写的1。
@@ -268,6 +269,7 @@ print("Read Sensor Value: %d" % (infrared_sensor.iValue))
 #----------------------- block program end ----------------------
 RobotApi.ubtRobotDisconnect("SDK","1",gIPAddr)
 RobotApi.ubtRobotDeinitialize()
+
 ```
 
 ### 例3、这个例子通过设置舵机角度API实现了舵机2为60度和舵机3为40度的过程：
@@ -338,6 +340,8 @@ sudo python SDKSampleAction1.py
 
 ## 注意事项
 注意如果您在执行过程中遇到这个问题：
+
+![附录注意事项](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/appendix1/%E9%99%84%E5%BD%95metion.png)
 
 请先执行下面命令：
 
