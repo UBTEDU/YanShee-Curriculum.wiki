@@ -1,20 +1,21 @@
+
 # 文档概述
 
 本文档是开发优必选机器人(Yanshee)应用程序的用户使用指南。第三方开发者可以通过接入SDK控制机器人的各舵机转动和读传感器值，还集成人脸识别和手势识别等。本文主要描述SDK的使用方法，用于指导开发人员快速进行基于Python/JAVA/JS等语言的应用开发。
 
 # Yanshee——API接口说明
 
-## 软件版本   
+## 读取软件版本
 ### 名称：
 bool  ubtGetSWVersion(int Type, char*Version, int VersionLen)
 ### 描述：
 获取机器的硬件版本信息
 ### 参数：
-【Type】
+### 【Type】
  0 为STM32 app版本；1~20为舵机版本；30：为SDK版本；31：为Raspberry APP版本
- 【Version】
+### 【Version】
 对应的版本信息字符串，最长为20Byte
-【VersionLen】
+### 【VersionLen】
 版本字符串长度，最大为20Byte
 ### 返回值：
 -1-- 操作失败；0 -- 操作成功
