@@ -28,8 +28,8 @@ Welcome to the YanShee-Curriculum wiki!
 
 [Yanshee人工智能-5 能分辨颜色的机器人视觉](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD5-%E8%83%BD%E5%88%86%E8%BE%A8%E9%A2%9C%E8%89%B2%E7%9A%84%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%A7%86%E8%A7%89)
 
-[Yanshee人工智能-6 让机器人捕捉你的脸](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-5-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8D%95%E6%8D%89%E4%BD%A0%E7%9A%84%E8%84%B8)
+[Yanshee人工智能-6 让机器人捕捉你的脸](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-6-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8D%95%E6%8D%89%E4%BD%A0%E7%9A%84%E8%84%B8)
 
-[Yanshee人工智能-7 让机器人看脸辨人](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-6-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9C%8B%E8%84%B8%E8%BE%A8%E4%BA%BA)
+[Yanshee人工智能-7 让机器人看脸辨人](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-7-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9C%8B%E8%84%B8%E8%BE%A8%E4%BA%BA)
 
-[Yanshee人工智能-8 让机器人看图识物](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-7-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9C%8B%E5%9B%BE%E8%AF%86%E7%89%A9)
+[Yanshee人工智能-8 让机器人看图识物](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-8-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9C%8B%E5%9B%BE%E8%AF%86%E7%89%A9)
