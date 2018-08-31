@@ -33,3 +33,5 @@ Welcome to the YanShee-Curriculum wiki!
 [Yanshee人工智能-7 让机器人看脸辨人](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-7-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9C%8B%E8%84%B8%E8%BE%A8%E4%BA%BA)
 
 [Yanshee人工智能-8 让机器人看图识物](https://github.com/UBTEDU/YanShee-Curriculum/wiki/Yanshee-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-8-%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9C%8B%E5%9B%BE%E8%AF%86%E7%89%A9)
+
+[附录1———Yanshee_Robot_SDK_API使用说明](https://github.com/UBTEDU/YanShee-Curriculum/wiki/%E9%99%84%E5%BD%951-%E2%80%94-Yanshee-Robot-SDK-API-%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
