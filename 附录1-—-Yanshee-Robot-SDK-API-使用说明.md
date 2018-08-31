@@ -470,11 +470,8 @@ sudo python SDKSampleAction1.py
 请先执行下面命令：
 
 export  LD_LIBRARY_PATH=$LB_LIBRARY_PATH:/mnt/1xrobot/lib
-
 然后再执行
 python SDKSampleAction1.py
-
-非常感谢您的阅读！
 
 ### 另外附上例1源代码（可直接复制粘贴）：
 
@@ -497,3 +494,5 @@ RobotApi.ubtRobotDisconnect("sdk", "1", "127.0.0.1")
 RobotApi.ubtRobotDeinitialize()   
 
 ```
+
+非常感谢您的阅读！
