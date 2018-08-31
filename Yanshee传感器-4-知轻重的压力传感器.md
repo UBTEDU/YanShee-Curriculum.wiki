@@ -26,8 +26,12 @@ Yanshee机器人一台、压力传感器一个
 
 ## 实物图：
 压力传感器：
-## 硬件连接图：
-![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project8/%E5%8E%8B%E5%8A%9B%E4%BC%A0%E6%84%9F%E5%99%A8%E8%BF%9E%E6%8E%A5%E5%9B%BE.png)
+
+![压力传感器](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project8/%E5%8E%8B%E5%8A%9Bsensor.png)
+
+## 硬件连接图（树莓派举例）：
+
+![树莓派连压力传感器](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project8/%E6%A0%91%E8%8E%93%E6%B4%BE_%E5%8E%8B%E5%8A%9B.png)
 
 # 工作原理：
 压力传感器，是能感受压力信号，并能按照一定的规律将压力信号转换成可用的输出的电信号的器件或装置。Yanshee机器人通过MCU对这种变化进行采集并作出相应的动作响应与行为决策。
@@ -36,7 +40,7 @@ Yanshee机器人一台、压力传感器一个
 
                    压阻式压力传感器剖面图
 
-Yanshee身上的压力传感器是薄膜压力传感器，本质上属于压阻式压力传感器，量程是：2kg~20kg。单点式压力，当传感器受到压力的时候会得到一组电阻值变化读数，通过下面的表格可以对应读出相应的压力值：
+Yanshee身上的压力传感器是薄膜压力传感器，本质上属于压阻式压力传感器，量程是：0~40N。单点式压力，当传感器受到压力的时候会得到一组电阻值变化读数，通过下面的表格可以对应读出相应的压力值：
 
 ![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project8/table.PNG)
 
@@ -46,10 +50,12 @@ Yanshee身上的压力传感器是薄膜压力传感器，本质上属于压阻�
 
 # Yanshee机器人身上的压力传感器及其安装图
 
-![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project8/%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AE%89%E8%A3%85%E5%9B%BE.png)
+![Yanshee身上的压力传感器](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project8/Yanshee_%E5%8E%8B%E5%8A%9B.png)
 
 # 举例：通过python编程实现压力传感器应用场景体验
-基础实验：基本数据读取，我们通过Yanshee SDK API进行python代码编程。然后执行相关代码：
+
+## 基础实验：
+基本数据读取，我们通过Yanshee SDK API进行python代码编程。然后执行相关代码：
 ```
 #!/usr/bin/python
 # _*_ coding: utf-8 -*-
