@@ -107,7 +107,7 @@ iv.	LDA选择最大投影降维， 而 PCA 选择图像最大协方差降维
 
 # 环境准备
 
-## 解压att_face(以Windows为例)
+## 解压att_face
 下载以下压缩文件，并将解压后的文件放入树莓派系统中
 
 下载地址： https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project17/att_faces.zip
