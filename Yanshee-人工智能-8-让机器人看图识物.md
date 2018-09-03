@@ -76,40 +76,18 @@ KNN分类器的数据结构分为两种kd_tree (K - Dimension tree) 和 ball_tre
 最后,搜索(7,2) 无相交，所以最相邻的点为(2,3)
 
 # 环境准备
-因为树莓派Arm 架构算力不足，我们需要在桌面或移动笔记本端进行模型训练。 以下步骤将讲解如何在windows或是Arm_Linux下配置python 与python第三方模块。
+因为树莓派Arm 架构算力不足，我们需要在桌面或移动笔记本端进行模型训练。 以下步骤将讲解如何在Ubuntu16.04下配置我们需要的环境。
 
 ## 配置python
-由于windows 没有自带python, 你需要手动并配置python
+Ubuntu16.04默认安装了python，我们直接使用即可。
 
-下载地址： https://www.python.org/getit/        （Arm_Linux 默认 python2.7 下载python2.7）
-将下载好的python 安装包安装。
-
-在windows 环境变量中设置python 系统变量。Path 中填写你的python 安装目录。
-
-![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project18/python_install_win.png)
-
-上图中的python 安装目录为D:/python
-
-## 配置pip
-
-由于windows 没有自带pip ，你需要手动并配置pip。
-
-下载地址: https://pypi.python.org/pypi/pip
-
-将下载好的pip 压缩包解压到windows 的一个文件夹中
-
-进入pip 安装目录中，再次目录下打开命令行输入以下命令
-
-```
-python setup.py install
-```
-将python 中的scripts 绝对路径添加到windows 环境变量中的系统变量的Path 值中。
-
-![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project18/scripts_install_win.png)
+## 安装pip工具
+ 系统命令行输入下面命令：
+ sudo easy_install pip 
 
 ## 配置sklearn/Opencv/numpy(pip 安装)
 
-打开Windows 或是Arm_Linux 命令行输入以下命令。
+打开Ubuntu命令行输入以下命令。
 
 ```
 pip install scipy
@@ -122,7 +100,7 @@ pip install numpy
 ```
 pip list
 ```
-你也可以使用其它方法安装，这里不做介绍，有兴趣的人可以去了解学习。
+你也可以使用apt-get等其它方法安装，这里不做介绍，有兴趣的同学可以自行了解学习。
 
 ## 下载MINST数据集
 下载地址： http://yann.lecun.com/exdb/mnist/
@@ -133,7 +111,10 @@ pip list
 
 ![](https://github.com/UBTEDU/YanShee-Curriculum/blob/master/img/project18/MINST_UNZIP.png)
 
+将其放到本地目录下，这里的目录是：/home/share/mnist_project/
 # 程序流程
+
+我们通过经典的Sklearn Knn分类器的方法来训练Mnist数据集识别模型，最后通过识别程序来验证了该模型结果的正确性。
 
 ## 模型生成流程
 
@@ -232,7 +213,7 @@ def load_image(name,number,load_path):
                 return img_vec,index,imglist
 ```
 
-## 功能函数
+## 训练模型
 
 ```
 #coding=utf-8
@@ -247,12 +228,12 @@ from sklearn import neighbors
 import time
 
 # You need to refill the path according your file directory
-train_image_path = 'E:/project/project/data/train-images.idx3-ubyte'
-train_label_path = 'E:/project/project/data/train-labels.idx1-ubyte'
-test_image_path = 'E:/project/project3/t10k-images.idx3-ubyte'
-save_train_image_path = 'E:/project/project/train_image/'
-save_test_image_path = 'E:/project/project/test_image/'
-model_save_path = 'E:/project/project/train_model.mk1'
+train_image_path = '/home/share/mnist_project/train-images.idx3-ubyte'
+train_label_path = '/home/share/mnist_project/train-labels.idx1-ubyte'
+test_image_path = '/home/share/mnist_project/t10k-images.idx3-ubyte'
+save_train_image_path = '/home/share/mnist_project/train_image/'
+save_test_image_path = '/home/share/mnist_project/test_image/'
+model_save_path = '/home/share/mnist_project/train_model.mk1'
 
 
 print 'Saving training images'
@@ -290,6 +271,8 @@ print('Finishing training and saving. Use time: %.2f' % (time.time() - train_sta
 
 ## 识别程序
 
+我们在Ubuntu上训练好模型之后，将其和测试数据拷贝到树莓派上面，本课程目录为树莓派/home/pi/mnist_project/下。
+
 在terminal 存放本文件的路径下输入
 
 ```
@@ -315,9 +298,11 @@ import time
 import sys
 
 # You need to resign the path according your file directory
-test_label_path = 'E:/project/project/data/t10k-labels.idx1-ubyte'
-save_test_image_path = 'E:/project/project/test_image/'
-model_save_path = 'E:/project/project/train_model.mk1'
+test_label_path = '/home/pi/mnist_project//t10k-labels.idx1-ubyte'
+save_test_image_path = '/home/pi/mnist_project/test_image/'
+
+# a well trained model for identification
+model_save_path = '/home/pi/mnist_project/train_model.mk1'
 
 print 'knn loading'
 load_model_start = time.time()
