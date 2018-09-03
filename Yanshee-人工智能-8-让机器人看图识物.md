@@ -298,7 +298,7 @@ import time
 import sys
 
 # You need to resign the path according your file directory
-test_label_path = '/home/pi/mnist_project//t10k-labels.idx1-ubyte'
+test_label_path = '/home/pi/mnist_project/t10k-labels.idx1-ubyte'
 save_test_image_path = '/home/pi/mnist_project/test_image/'
 
 # a well trained model for identification
@@ -343,6 +343,13 @@ print('true_num: %d' % true_num)
 accuracy = float(true_num/100)
 print('Accuracy: %.2f' % (accuracy * 100))
 ```
+
+保存本文件为mnist_test.py在当前路径下，在树莓派命令行下输入以下执行命令：
+```
+python mnist_test.py 100
+```
+第一个数字参数为希望识别的数字个数，观察执行结果。
+
 
 # 扩展阅读
 目前常用的训练物体识别模型的方法除了本节课里用到的经典方法之外，还有许多成熟的框架方法，比如：TensorFlow、Caffe等常用深度学习框架，YOLO、darknet模型框架。还有许多Git Hub上开源的模型框架都是我们可以进一步了解和学习的内容。总之，物体识别是一个非常广阔的课题，谷歌、微软、百度、Face++等等多家人工智能公司在这方面有较大优势。
