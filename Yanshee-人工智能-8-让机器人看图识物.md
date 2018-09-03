@@ -273,15 +273,6 @@ print('Finishing training and saving. Use time: %.2f' % (time.time() - train_sta
 
 我们在Ubuntu上训练好模型之后，将其和测试数据拷贝到树莓派上面，本课程目录为树莓派/home/pi/mnist_project/下。
 
-在terminal 存放本文件的路径下输入
-
-```
-python project1_test.py 100
-```
-
-第一个数字参数为希望识别的数字个数 
-
-
 ```
 #coding=utf-8
 #############################################################
