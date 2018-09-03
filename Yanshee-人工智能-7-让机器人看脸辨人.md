@@ -129,7 +129,7 @@ iv.	LDA选择最大投影降维， 而 PCA 选择图像最大协方差降维
 在存储本脚本的路径下输入
 
 ```
-python project3.py eigenface 30 9 E:/project/project3/new_att_faces/att_faces/ 
+python project3.py eigenface 30 9 /home/pi/project/new_att_faces/att_faces/ 
 ```
 
 .py 后的第一个参数为使用的算法名
