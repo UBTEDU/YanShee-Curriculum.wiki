@@ -74,7 +74,9 @@ Kaggle是由联合创始人、首席执行官安东尼·高德布卢姆（Anthon
 
 # 实践项目
 用TensorFlow来训练猫狗大战数据模型来识别猫和狗。本项目旨在通过一个实实在在的例子来说明下通常的深度学习神经网络是如何通过特定的机器学习框架实现模型训练并用于实际图片的测试的。训练好的模型都可以放到我们的Yanshee机器人身上进行使用了。
-猫狗数据集来源于Kaggle，数据集有12500只猫和12500只狗。在这里简单介绍下项目整体思路分四个步骤：
+猫狗数据集来源于Kaggle，数据集有12500只猫和12500只狗。
+数据集下载地址：kaggle官方地址：https://www.kaggle.com/c/dogs-vs-cats/data 百度网盘地址：https://pan.baidu.com/s/1H0GCLMyOUMxLwo6tzgo-tg
+在这里简单介绍下项目整体思路分四个步骤：
 1、数据预处理2、设计神经网络    3、进行训练模型   4、图片模型评估
 首先建立工程目录文件夹Cat_vs_Dog：
 包含data/train/和data/test放数据集，logs/input_data.py logs/models.py logs/training.py logs/evaluate_catordog.py 四个文件分别代表思路的四个步骤。
