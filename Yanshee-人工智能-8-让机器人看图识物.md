@@ -127,7 +127,7 @@ pip list
 # 程序指引
 
 ## 功能函数
-将功能函数模块，训练模型与识别程序置于一起
+将功能函数保存为p1_utils.py
 
 ```
 #coding=utf-8
@@ -327,6 +327,10 @@ def check_path(path,work_dir_length,name):
 ```
 
 ## 训练程序
+将训练程序与p1_utils.py放在相同文件夹中。训练程序名字自定。
+初始设置的训练集数目多，推荐在ubuntu下训练。你可以改变每一个数字
+的训练样本来更改训练集。将从压缩包解压后的文件train-images.idx3-ubyte,train-labels.idx1-ubyte 置于工作目录下
+ps:由于总样本数据多，在查看样本照片时请确保机器有足够内存
 ```
 #coding=utf-8
 ##############################################################
@@ -365,7 +369,7 @@ model_save_path = work_dir
 
 
 start = [0,5923,12665,18623,24754,30596,36017,41935,48200,54051] # The first training image index (0 ~ 9)
-end = [2,5925,12667,18625,24756,30598,36019,41937,48202,54053] # The last trainging image index (0 ~ 9)
+end = [5922,12664,18622,24753,30595,36016,41934,48199,54050,59999] # The last trainging image index (0 ~ 9)
 total_label = []
 total_image = []
 current_train_image = []
@@ -408,7 +412,7 @@ print('Finish training and saving. Use time: %.2f' % (time.time() - train_start)
 
 ## 识别程序
 
-我们在Ubuntu上训练好模型之后，将其和测试数据拷贝到树莓派上面，本课程目录为树莓派/home/pi/mnist_project/下。
+我们在Ubuntu上训练好模型之后，将解压后的文件t10k-images.idx3-ubyte,t10k-labels.idx1-ubyte和train_model.mk1（训练模型）放到到树莓派工作目录下，本课程目录为树莓派/home/pi/mnist_project/下。保存本文件为mnist_test。将本文件与p1_utils.py置于工作目录下。
 
 ```
 #coding=utf-8
@@ -490,7 +494,7 @@ accuracy = true_num * 1.0 / int(sys.argv[1])
 print('Accuracy: %.2f%%' % (accuracy * 100))
 ```
 
-保存本文件为mnist_test.py在当前路径下，在树莓派命令行下输入以下执行命令：
+在树莓派命令行下输入以下执行命令：
 ```
 python mnist_test.py 100
 ```
