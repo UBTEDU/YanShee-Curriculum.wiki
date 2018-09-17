@@ -133,7 +133,10 @@ pip list
 #coding=utf-8
 ##############################################################
 ################Author: Xuyang Jie###########################
+
 ################Date: 14/03/2018##############################
+
+################Modify: 16/09/2018###########################
 ##############################################################
 import cv2
 import numpy
@@ -141,7 +144,106 @@ import os
 import struct
 
 
-# save train/test images\par
+def swap(array1,array2):
+    return array2,array1
+
+def unpack_file(image_file_dir,label_file_dir):
+    label = []
+    image = []
+    counter = 0
+
+    # unpack labels
+    file = open(label_file_dir,'rb')
+    buf = file.read()
+    index = 0
+    magic,size = struct.unpack_from('>II',buf,index)
+    index += struct.calcsize('>II')
+    temp_label = struct.unpack_from('>' + str(size) + 'B',buf,index)
+
+    # unpack images
+    file = open(image_file_dir,'rb')
+    buf = file.read()
+    file.close()
+    index = 0
+    magic,size,rows,cols = struct.unpack_from('>IIII',buf,index)
+    index += struct.calcsize('>IIII')
+
+    for i in range(size):
+        temp = struct.unpack_from('>784B',buf,index)
+        img_array = numpy.array(temp)
+        img = img_array.reshape(28,28)
+        image.append(img)
+        label.append(temp_label[i])
+        index += struct.calcsize('>784B')
+
+    return label,image,size
+
+
+def quick_sort(myList,img_list,l, r):
+    if l >= r:
+        return
+    stack = []
+    stack.append(l)
+    stack.append(r)
+    while stack:
+        low = stack.pop(0)
+        high = stack.pop(0)
+        if high - low <= 0:
+            continue
+        x = myList[high]
+        i = low - 1
+        for j in range(low, high):
+            if myList[j] <= x:
+                i += 1
+                myList[i],myList[j] = swap(myList[i],myList[j])
+                img_list[i],img_list[j] = swap(img_list[i],img_list[j])
+        myList[i + 1],myList[high] = swap(myList[i + 1],myList[high])
+        img_list[i + 1],img_list[high] = swap(img_list[i + 1],img_list[high])
+        stack.extend([low, i, i + 2, high])
+    return myList,img_list
+
+def QuickSort(myList,img_list,start,end):
+    if start < end:
+        i,j = start,end
+        base = myList[i]
+        while i < j:
+            while (i < j) and (myList[j] >= base):
+                j = j - 1
+            myList[i],myList[j] = swap(myList[i],myList[j])
+            img_list[i],img_list[j] = swap(img_list[i],img_list[j])
+            while (i < j) and (myList[i] <= base):
+                i = i + 1
+            myList[i],myList[j] = swap(myList[i],myList[j])
+            img_list[i],img_list[j] = swap(img_list[i],img_list[j])
+        QuickSort(myList,img_list,start, i - 1)
+        QuickSort(myList,img_list,j + 1, end)
+    return myList,img_list
+
+# Bubble sorting and save image
+def save_image_train(save_path,label,image,size):
+    quick_sort(label,image,0,size - 1)
+    for i in range(size):
+        cv2.imwrite(save_path + '/' + str(i) + '.jpg',image[i])
+    return label
+
+
+def save_label_to_file(save_label_path,total_label):
+    file = open(save_label_path, 'w')
+    file.write(str(total_label))
+    file.close()
+
+
+def load_label_from_file(save_label_path,total_label):
+    file = open(save_label_path,'r')
+    buf = file.read()
+    for index in range(1,len(buf) - 1,3):
+        total_label.append(int(buf[index]))
+    return total_label
+
+def load_label_train(start,end,label):
+    return label[start:end + 1]
+  
+# save train/test images
 def save_image(save_path,path):
     file = open(path,'rb')
     buf = file.read()
@@ -154,11 +256,11 @@ def save_image(save_path,path):
         temp = struct.unpack_from('>784B',buf,index)
         img_array = numpy.array(temp)
         img = img_array.reshape(28,28)
-        cv2.imwrite(save_path + str(i) + '.jpg',img)
+        cv2.imwrite(save_path + '/'+ str(i) + '.jpg',img)
         index += struct.calcsize('>784B')
 
 # load labels
-def load_label(number,path,rand_index):
+def load_label(path,rand_index):
     file = open(path,'rb')
     buf = file.read()
     index = 0
@@ -167,14 +269,12 @@ def load_label(number,path,rand_index):
     temp_label = []
     label = numpy.zeros(len(rand_index))
     temp_label = struct.unpack_from('>' + str(size) + 'B',buf,index)
-    #print len(temp_label)
     for counter in range(len(rand_index)):
         for i in range(len(temp_label)):
             if rand_index[counter] == i:
                 label[counter] = temp_label[i]
                 break
     return label
-
 
 # pre_process, binarization\par
 # No need to gray_scale the picture\par
@@ -190,83 +290,40 @@ def pre_process(load_path):
                 gray_img[x,y] = 0
     return gray_img,temp_gray_img
 
-# Load image
-def load_image(name,number,load_path):
+# Load image, train or test, start from 0, allow repeat
+def load_image(name,start,end,load_path):
     imglist = []
-    img_vec = numpy.zeros([number, 28 * 28],int)
+    img_vec = numpy.zeros([end - start + 1, 28 * 28],int)
     counter = 0
-    index = numpy.random.randint(10000, size = number)
+    if name == 'test':
+        index = numpy.random.randint(start,high = (end + 1), size = (end - start + 1) )
+    else:
+        index = [i for i in range(start,end + 1)]
     for parent, dirname, files in os.walk(load_path):
         for file in files:
-#print(load_path + file)\par
-            #print(load_path +str(counter) + '.jpg')
-            if name == 'test':
-                pre_process_img,img = pre_process(load_path + str(index[counter]) + '.jpg')
-            else:
-                pre_process_img,img = pre_process(load_path + str(counter) + '.jpg')
+            pre_process_img,img = pre_process(load_path + '/' + str(index[counter]) + '.jpg')
             imglist.append(img)
             for rows in range(28):
                 for cols in range(28):
                     img_vec[counter, rows * 28 + cols] = pre_process_img[rows,cols]
             counter += 1
-            if counter == number:
+            if counter == (end - start + 1):
                 return img_vec,index,imglist
-```
 
-## 训练模型
+# check file and path
+def check_path(path,work_dir_length,name):
+    flag = True
+    if name == "source":
+        for i in range(len(path)):
+            if( os.path.isfile(path[i]) == False ):
+                print 'File ' + path[i][work_dir_length + 1:len(path[i])]  + ' is not in your work directory, please check'
+                flag = False
+    else:
+        for i in range(len(path)):
+            if( os.path.exists(path[i]) == False ):
+                os.makedirs(path[i])
+    return flag
 
-```
-#coding=utf-8
-##############################################################
-################Author: Xuyang Jie###########################
-
-################Date: 14/03/2018#############################
-##############################################################
-from project1_func import * 
-from sklearn.externals import joblib
-from sklearn import neighbors
-import time
-
-# You need to refill the path according your file directory
-train_image_path = '/home/share/mnist_project/train-images.idx3-ubyte'
-train_label_path = '/home/share/mnist_project/train-labels.idx1-ubyte'
-test_image_path = '/home/share/mnist_project/t10k-images.idx3-ubyte'
-save_train_image_path = '/home/share/mnist_project/train_image/'
-save_test_image_path = '/home/share/mnist_project/test_image/'
-model_save_path = '/home/share/mnist_project/train_model.mk1'
-
-
-print 'Saving training images'
-save_train_start = time.time()
-save_image(save_train_image_path,train_image_path)
-print('Finishing saving training images. Use time: %.2f' % (time.time() - save_train_start))
-
-
-print 'Saving test images'
-save_test_start = time.time()
-save_image(save_test_image_path,test_image_path)
-print('Finishing saving test images. Use time: %.2f' % (time.time() - save_test_start))
-
-
-print 'Load train images'
-load_train_start = time.time()
-img_vec = load_image(‘train’,60000,save_train_image_path)
-print('Finishing loading training images. Use time: %.2f' % (time.time() - load_train_start))
-
-
-print 'Load train labels'
-load_train_label = time.time()
-train_labels = load_label(60000,train_label_path)
-print('Finishing loading training images. Use time: %.2f' % (time.time() - load_train_label))
-
-
-#print labels[0:10]
-print 'Training and saving model'
-train_start = time.time()
-knn = neighbors.KNeighborsClassifier(algorithm = 'kd_tree', n_neighbors = 3)
-knn.fit(img_vec,train_labels)
-joblib.dump(knn,model_save_path)
-print('Finishing training and saving. Use time: %.2f' % (time.time() - train_start))
 ```
 
 ## 识别程序
@@ -281,44 +338,64 @@ print('Finishing training and saving. Use time: %.2f' % (time.time() - train_sta
 
 ################Date: 14/03/2018#############################
 
+################Modify: 16/09/2018###########################
+
 ##############################################################
-from project1_func import *
+from p1_utils import *
 from sklearn.externals import joblib
 from sklearn import neighbors
 import time
 import sys
+import os
 
-# You need to resign the path according your file directory
-test_label_path = '/home/pi/mnist_project/t10k-labels.idx1-ubyte'
-save_test_image_path = '/home/pi/mnist_project/test_image/'
+# Path config
+work_dir = os.getcwd()
+test_label_file = work_dir + '/t10k-labels.idx1-ubyte'
+test_image_file = work_dir + '/t10k-images.idx3-ubyte'
+save_test_image_path = work_dir + '/test_image_save'
+model_save_path = work_dir
 
-# a well trained model for identification
-model_save_path = '/home/pi/mnist_project/train_model.mk1'
+# Files and dir checking
+if(int(sys.argv[1]) > 10000 or int(sys.argv[1] <= 0)):
+	print 'The number of test images should be 1 ~ 10000'
+	exit(0)
 
-print 'knn loading'
-load_model_start = time.time()
-knn = joblib.load(model_save_path)
-print('Finishing loading. Use time: %.2f' % (time.time() - load_model_start))
+if(not check_path([model_save_path + '/train_model.mk1',test_label_file,test_image_file],len(work_dir),'source')):
+	exit(1)
+check_path([save_test_image_path],len(work_dir),'save')
 
-print 'Loading test image'
+
+if(not os.listdir(save_test_image_path)):
+	print 'Save test images'
+	save_test_start = time.time()
+	save_image(save_test_image_path,test_image_file)
+	print('Finish saving test images. Use time: %.2f' % (time.time() - save_test_start))
+
+
+print 'Load test images'
 load_start = time.time()
-image_vec, rand_index, img = load_image('test',int(sys.argv[1]),save_test_image_path)
-print('Finishing loading images. Use time: %.2f' % (time.time() - load_start))
-#print len(rand_index)
-#print rand_index
+start = numpy.random.randint(0, high = 10000 - int(sys.argv[1]), size = 1)
+image_vec, rand_index, img = load_image('test',start[0],start[0] + int(sys.argv[1]) - 1, save_test_image_path)
+print('Finish loading images. Use time: %.2f' % (time.time() - load_start))
 
-print 'Loading test labels'
+
+print 'Load test labels'
 load_label_start = time.time()
-labels = load_label(int(sys.argv[1]),test_label_path,rand_index)
-print('Finishing loading labels. Use time: %.2f' % (time.time() - load_label_start))
-#print(len(labels))
-#print labels
+labels = load_label(test_label_file,rand_index)
+print('Finish loading labels. Use time: %.2f' % (time.time() - load_label_start))
 
-#print labels[0:10]\par
+
+print 'Load KNN model'
+load_model_start = time.time()
+knn = joblib.load(model_save_path + '/train_model.mk1')
+print('Finish loading. Use time: %.2f' % (time.time() - load_model_start))
+
+
 print 'Predict'
 predict_start = time.time()
 result = knn.predict(image_vec)
-print('Finishing prediction. Use time: %.2f' % (time.time() - predict_start))
+print('Finish predicting. Use time: %.2f' % (time.time() - predict_start))
+
 
 true_num = 0
 for i in range(len(result)):
@@ -328,11 +405,9 @@ for i in range(len(result)):
 	cv2.waitKey(0)
 	if result[i] == labels[i]:
 		true_num += 1
-    #print('Predict number is %d. Actual number is %d.' % (result[i],labels[i]))
-    #time.sleep(0.5)
 print('true_num: %d' % true_num)
-accuracy = float(true_num/100)
-print('Accuracy: %.2f' % (accuracy * 100))
+accuracy = true_num * 1.0 / int(sys.argv[1]) 
+print('Accuracy: %.2f%%' % (accuracy * 100))
 ```
 
 保存本文件为mnist_test.py在当前路径下，在树莓派命令行下输入以下执行命令：
