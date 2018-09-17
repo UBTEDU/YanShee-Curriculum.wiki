@@ -412,7 +412,7 @@ print('Finish training and saving. Use time: %.2f' % (time.time() - train_start)
 
 ## 识别程序
 
-我们在Ubuntu上训练好模型之后，将解压后的文件t10k-images.idx3-ubyte,t10k-labels.idx1-ubyte和train_model.mk1（训练模型）放到到树莓派工作目录下，本课程目录为树莓派/home/pi/mnist_project/下。保存本文件为mnist_test。将本文件与p1_utils.py置于工作目录下。
+我们在Ubuntu上训练好模型之后，将解压后的文件t10k-images.idx3-ubyte,t10k-labels.idx1-ubyte和train_model.mk1（训练模型）放到到树莓派工作目录下，本课程目录为树莓派/home/pi/mnist_project/下。保存本文件为mnist_test.py。将本文件与p1_utils.py置于工作目录下。
 
 ```
 #coding=utf-8
@@ -494,7 +494,7 @@ accuracy = true_num * 1.0 / int(sys.argv[1])
 print('Accuracy: %.2f%%' % (accuracy * 100))
 ```
 
-在树莓派命令行下输入以下执行命令：
+在树莓派工作目录下输入以下执行命令：
 ```
 python mnist_test.py 100
 ```
