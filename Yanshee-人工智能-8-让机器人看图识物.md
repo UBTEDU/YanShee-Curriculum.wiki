@@ -219,7 +219,7 @@ def QuickSort(myList,img_list,start,end):
         QuickSort(myList,img_list,j + 1, end)
     return myList,img_list
 
-# Bubble sorting and save image
+# quick sorting and save image
 def save_image_train(save_path,label,image,size):
     quick_sort(label,image,0,size - 1)
     for i in range(size):
