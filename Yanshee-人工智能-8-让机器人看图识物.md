@@ -326,6 +326,86 @@ def check_path(path,work_dir_length,name):
 
 ```
 
+## 训练程序
+```
+#coding=utf-8
+##############################################################
+################Author: Xuyang Jie###########################
+
+################Date: 14/03/2018#############################
+
+################Modify: 16/09/2018###########################
+##############################################################
+
+from p1_utils import * 
+from sklearn.externals import joblib
+from sklearn import neighbors
+import os
+import time
+
+###########################################################################
+##  The index of the training images start from 0 and up to 59999
+##  By modifying start and end, you can change the model
+##  The default one will be 0 to 59999
+############################################################################
+
+# Path config
+work_dir = os.getcwd();
+train_image_file = work_dir + '/train-images.idx3-ubyte'
+train_label_file = work_dir + '/train-labels.idx1-ubyte'
+save_train_image_path = work_dir + '/train_image_save'
+save_train_label_path = work_dir + '/train_label_save'
+model_save_path = work_dir
+
+
+################################################################
+# start: 0,5923,12665,18623,24754,30596,36017,41935,48200,54051
+# end: 5922,12664,18622,24753,30595,36016,41934,48199,54050,59999
+#################################################################
+
+
+start = [0,5923,12665,18623,24754,30596,36017,41935,48200,54051] # The first training image index (0 ~ 9)
+end = [2,5925,12667,18625,24756,30598,36019,41937,48202,54053] # The last trainging image index (0 ~ 9)
+total_label = []
+total_image = []
+current_train_image = []
+current_train_label = []
+
+if(not check_path([train_image_file,train_label_file],len(work_dir),'source')):
+	exit(0)
+check_path([save_train_image_path,save_train_label_path,model_save_path],len(work_dir),'save')
+
+
+if(not os.listdir(save_train_image_path)):
+	print 'Save training images'
+	save_train_start = time.time()
+	total_label, total_image, size = unpack_file(train_image_file,train_label_file)
+	total_label = save_image_train(save_train_image_path,total_label,total_image,size)
+	save_label_to_file(save_train_label_path + '/label.txt',total_label)
+	print('Finish saving training images. Use time: %.2f' % (time.time() - save_train_start))
+
+
+print 'Load training images and label'
+load_train_start = time.time()
+if(len(total_label) == 0):
+	load_label_from_file(save_train_label_path + '/label.txt',total_label)
+for index in range(10):
+	temp_img_vec, unuse1, unuse2 = load_image('train',start[index],end[index],save_train_image_path)
+	temp_label = load_label_train(start[index],end[index], total_label)
+	current_train_label.extend(temp_label)
+	current_train_image.extend(temp_img_vec)
+print('Finish loading training images and label. Use time: %.2f' % (time.time() - load_train_start))
+
+
+print 'Train and save model'
+train_start = time.time()
+knn = neighbors.KNeighborsClassifier(algorithm = 'kd_tree', n_neighbors = 3)
+knn.fit(current_train_image,current_train_label)
+joblib.dump(knn,model_save_path + '/train_model.mk1')
+print('Finish training and saving. Use time: %.2f' % (time.time() - train_start))
+```
+
+
 ## 识别程序
 
 我们在Ubuntu上训练好模型之后，将其和测试数据拷贝到树莓派上面，本课程目录为树莓派/home/pi/mnist_project/下。
