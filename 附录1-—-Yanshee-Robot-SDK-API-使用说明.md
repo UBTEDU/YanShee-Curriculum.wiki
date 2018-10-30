@@ -206,14 +206,17 @@ bool   ubtStopRobotAction (void)
 
 ## 声音播放
 ### 名称:
-bool  ubtPlayMusic(char*Path, char* Name)
+bool  ubtPlayMusic(char*Type, char* Name)
 ### 描述:
 执行声音文件
 ### 参数:
-#### 【Path】
-动作文件所在目录，可以为default；
+#### 【Type】
+动作文件操作类型：play、pause、stop分别表示播放音乐、暂停音乐和停止音乐；
 #### 【Name】
-声音文件名；
+声音文件名:例如：alarm.wav；
+默认wav文件存储目录为：/mnt/1xrobot/res/audio/blockly
+举例： RobotApi.ubtPlayMusic(“play” , “alarm.wav”)
+
 ### 返回值:
 -1-- 操作失败；0 -- 操作成功
 ### 调用方式:
