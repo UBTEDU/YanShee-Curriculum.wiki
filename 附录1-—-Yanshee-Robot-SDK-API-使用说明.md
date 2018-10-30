@@ -208,7 +208,7 @@ bool   ubtStopRobotAction (void)
 ### 名称:
 bool  ubtPlayMusic(char*Type, char* Name)
 ### 描述:
-执行声音文件
+执行声音文件,目前接口只支持wav格式。如果想播放MP3文件，可以直接命令行执行：mpg123 aaa.mp3
 ### 参数:
 #### 【Type】
 动作文件操作类型：play、pause、stop分别表示播放音乐、暂停音乐和停止音乐；
