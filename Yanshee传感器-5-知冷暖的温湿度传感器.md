@@ -95,7 +95,7 @@ whileTrue:
 if ret !=0:
 print("Can not read Sensor value. Error code: %d"% (ret))  
 else:
-print("Read Environment Sensor tempValue: %d "% (environment_sensor.iValue))    
+print("Read Environment Sensor tempValue: %d "% (environment_sensor.iTempValue))    
 
 #---------------------------Disconnect----------------------------------
 RobotApi.ubtRobotDisconnect("SDK","1",gIPAddr)
