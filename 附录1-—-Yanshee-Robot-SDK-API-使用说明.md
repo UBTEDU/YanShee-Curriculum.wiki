@@ -185,7 +185,7 @@ bool   ubtStartRobotAction (char* Name, int repeat)
 执行动作文件
 ### 参数:
 #### 【Name】
- 动作文件名，例如：push up（俯卧撑）、bow（鞠躬）等
+ 动作文件名，例如：push up（俯卧撑）、Victory（胜利）等。另外我们如果自己手机回读编辑了动作文件可以发送到Yanshee机器人来，默认动作文件存储目录为：/usr/local/recv 需要手动拷贝到这个目录下调用：/mnt/1xrobot/res/hts，然后我们就能调用我们自己编辑的动作了，当然也可以通过查看这个目录下所有文件来查看我们都默认内置了哪些动作文件。
 #### 【Repeat】
  重复次数 0：连续执行 其它是实际次数
 ### 返回值:
