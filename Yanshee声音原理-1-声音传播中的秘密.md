@@ -110,9 +110,9 @@ https://en.wikipedia.org/wiki/Huffman_coding
 # 举例：我们通过下面例子使用python读取音频数据
 
 在读取音频之前我们要用到pyaudio这个python库。
-'''
+```
 sudo apt-get install python-pyaudio
-'''
+```
 关于pyaudio的详细资料可以参看
 
 https://people.csail.mit.edu/hubert/pyaudio/docs/
@@ -156,7 +156,10 @@ wf.close()
 ```
 sudo python record.py
 ```
-
+如果报错请先切换到root用户
+```
+sudo -s
+```
 有了录制的音频文件之后，我们可以通过rasbian系统支持的音乐播放器来播放出来，通常的播放器包括：Aplay、Mpg123、Sox等，我们这里使用sox来播放。
 
 安装sox包。可以通过下面命令直接安装。
