@@ -110,6 +110,9 @@ https://en.wikipedia.org/wiki/Huffman_coding
 # 举例：我们通过下面例子使用python读取音频数据
 
 在读取音频之前我们要用到pyaudio这个python库。
+'''
+sudo apt-get install python-pyaudio
+'''
 关于pyaudio的详细资料可以参看
 
 https://people.csail.mit.edu/hubert/pyaudio/docs/
@@ -119,8 +122,11 @@ https://people.csail.mit.edu/hubert/pyaudio/docs/
 ```
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-importpyaudio,wave
 
+import pyaudio,wave
+import os,sys
+
+os.close(sys.stderr.fileno())
 pa=pyaudio.PyAudio() 
 stream=pa.open(format=pyaudio.paInt16,
 channels=1,
@@ -148,7 +154,7 @@ wf.close()
 执行python脚本
 
 ```
-$ sudo python record.py
+sudo python record.py
 ```
 
 有了录制的音频文件之后，我们可以通过rasbian系统支持的音乐播放器来播放出来，通常的播放器包括：Aplay、Mpg123、Sox等，我们这里使用sox来播放。
