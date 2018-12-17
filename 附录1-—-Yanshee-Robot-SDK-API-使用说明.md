@@ -306,7 +306,7 @@ def  ubtDetectVoiceMsg( buf,  timeout)
 ### 名称：
 def  ubtTakeAPhoto( Name， NameLen)
 ### 描述：
-拍一张图片
+拍一张图片，拍完照图片会被保存到机器人/mnt/1xrobot/tmp目录下。
 ### 参数:
 #### 【Name】
 字符类型：
