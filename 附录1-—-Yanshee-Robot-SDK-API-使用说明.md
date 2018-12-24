@@ -28,7 +28,7 @@ def ubtGetSWVersion( Type, Version, VersionLen)
 
 ## 读取机器状态  
 ### 名称：
-def  ubtGetRobotStatus(int Type, char* Status)
+def  ubtGetRobotStatus(Type, Status)
 ### 描述：
 获取机器的状态信息
 ### 参数：
@@ -107,7 +107,7 @@ def  ubtSetRobotVolume( Volume )
 
 ## 局部动作控制 
 ### 名称：
-def ubtSetRobotMotion(char* Type,  char* direct,  int speed, int repeat)
+def ubtSetRobotMotion(Type,  direct, speed, repeat)
 ### 描述：
 控制机器人做局部动作，例如：蹲下、举手、
 ### 参数：
@@ -131,7 +131,7 @@ def ubtSetRobotMotion(char* Type,  char* direct,  int speed, int repeat)
 
 ## 读取传感器值
 ### 名称：
-def ubtReadSensorValue( char *Type, void *Value, int ValueLen)
+def ubtReadSensorValue( Type, Value, ValueLen)
 ### 描述：
 读传感器值（默认读取一个低位地址）
 ### 参数：
