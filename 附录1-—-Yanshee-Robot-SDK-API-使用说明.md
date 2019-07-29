@@ -380,7 +380,7 @@ else:
 print("Read Sensor Value: %d" % (infrared_sensor.iValue))
 
 #----------------------- block program end ----------------------
-RobotApi.ubtRobotDisconnect("SDK","1",gIPAddr)
+RobotApi.ubtRobotDisconnect("SDK","1","127.0.0.1")
 RobotApi.ubtRobotDeinitialize()
 
 ```
